@@ -26,36 +26,6 @@
     });
   });
 
-  // Branch filter tabs on homepage
-  const filterBtns = document.querySelectorAll('[data-branch-filter]');
-  const branchCards = document.querySelectorAll('[data-branch-card]');
-  if (filterBtns.length && branchCards.length) {
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-branch-filter');
-        filterBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-slate-900', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white', !active);
-          b.classList.toggle('text-slate-600', !active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-
-        branchCards.forEach((card) => {
-          const bank = card.getAttribute('data-bank');
-          const weekends = card.getAttribute('data-weekends') === 'true';
-          const show =
-            filter === 'all' ||
-            (filter === 'right' && bank === 'right') ||
-            (filter === 'left' && bank === 'left') ||
-            (filter === 'weekends' && weekends);
-          card.hidden = !show;
-        });
-      });
-    });
-  }
-
   // Quick Order Modal
   const modal = document.getElementById('order-modal');
   const modalTitle = document.getElementById('order-modal-service');

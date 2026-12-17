@@ -15,10 +15,6 @@ body select {
   background-image: none;
 }
 
-.branch-card[hidden] {
-  display: none;
-}
-
 /* Smooth modal entrance */
 dialog[open],
 .modal-backdrop.is-open {
