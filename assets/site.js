@@ -251,6 +251,7 @@
     const springRowEl = root.querySelector('[data-calc-spring-row]');
     const urgentEl = root.querySelector('[data-calc-input="urgent"]');
     const materialEl = root.querySelector('[data-calc-input="material"]');
+    const coverPctEl = root.querySelector('[data-calc-input="cover_pct"]');
     const totalEl = root.querySelector('[data-calc-total]');
     const breakdownEl = root.querySelector('[data-calc-breakdown]');
     const minNoteEl = root.querySelector('[data-calc-min-note]');
@@ -266,18 +267,30 @@
       const maxQty = Number(config.maxQty || 5000);
       if (qty > maxQty) qty = maxQty;
 
-      let baseUnit = lookupTierPrice(item.tiers, qty);
+      const minBillQty = Number(item.minBillQty || 0);
+      const billQty = minBillQty > 0 ? Math.max(qty, minBillQty) : qty;
+      const qtyUnit = item.qtyUnit || config.qtyUnit || 'шт.';
+
+      let baseUnit = lookupTierPrice(item.tiers, billQty);
       const notes = [item.shortLabel || item.label];
 
       if (materialEl && materialEl.value) {
         notes.push(materialEl.options[materialEl.selectedIndex].text.trim());
       }
 
+      if (coverPctEl) {
+        const pct = Number(coverPctEl.value || 0);
+        if (pct > 0) {
+          baseUnit = Math.round(baseUnit * (1 + pct / 100));
+          notes.push(coverPctEl.options[coverPctEl.selectedIndex].text.trim());
+        }
+      }
+
       if (side2El) {
         const hasSide2 = Boolean(item.side2Tiers);
         side2El.disabled = !hasSide2;
         if (hasSide2 && side2El.checked) {
-          const s2 = lookupTierPrice(item.side2Tiers, qty);
+          const s2 = lookupTierPrice(item.side2Tiers, billQty);
           baseUnit += s2;
           notes.push(`2-га сторона (+${s2} ₴/шт.)`);
         }
@@ -312,6 +325,7 @@
         }
       }
 
+      let springExtra = 0;
       if (springEl && springRowEl) {
         const allowSpring = Boolean(item.springPrice);
         springRowEl.classList.toggle('hidden', !allowSpring);
@@ -319,22 +333,38 @@
           springEl.checked = false;
         } else if (springEl.checked) {
           const sp = Number(item.springPrice || 0);
-          baseUnit += sp;
-          notes.push(`пружина з ригелем (+${sp} ₴)`);
+          if (item.springFlat) {
+            springExtra += sp;
+          } else {
+            baseUnit += sp;
+          }
+          notes.push(`${item.springLabel || 'пружина з ригелем'} (+${sp} ₴)`);
         }
       }
 
-      let printedSubtotal = baseUnit * qty;
+      let printedSubtotal = baseUnit * billQty;
+      if (config.qtyDiscount && billQty >= Number(config.qtyDiscount.minQty)) {
+        const pct = Number(config.qtyDiscount.percent || 0);
+        printedSubtotal = Math.round(printedSubtotal * (1 - pct / 100));
+        notes.push(`знижка −${pct}% (від ${config.qtyDiscount.minQty} ${qtyUnit})`);
+      } else if (config.sumDiscount && printedSubtotal >= Number(config.sumDiscount.threshold)) {
+        const pct = Number(config.sumDiscount.percent || 0);
+        printedSubtotal = Math.round(printedSubtotal * (1 - pct / 100));
+        notes.push(`знижка −${pct}% (від ${config.sumDiscount.threshold} ₴)`);
+      }
+
       if (urgentEl && urgentEl.checked) {
-        printedSubtotal = Math.round(printedSubtotal * 1.5);
+        const mult = Number(config.urgentMultiplier || 1.5);
+        printedSubtotal = Math.round(printedSubtotal * mult);
         notes.push(config.urgentLabel || 'терміново (+50%)');
       }
 
-      let addonTotal = 0;
+      let addonTotal = springExtra;
       if (addonSelectEl) {
         const addonVal = Number(addonSelectEl.value || 0);
         if (addonVal > 0) {
-          addonTotal += addonVal * qty;
+          const isFlatSel = addonSelectEl.getAttribute('data-addon-flat') === 'true';
+          addonTotal += isFlatSel ? addonVal : addonVal * billQty;
           const optText = addonSelectEl.options[addonSelectEl.selectedIndex].text.trim();
           notes.push(optText);
         }
@@ -342,7 +372,8 @@
       if (addonCheckEl && addonCheckEl.checked) {
         const checkUnit = Number(addonCheckEl.getAttribute('data-addon-price') || 0);
         if (checkUnit > 0) {
-          addonTotal += checkUnit * qty;
+          const isFlatChk = addonCheckEl.getAttribute('data-addon-flat') === 'true';
+          addonTotal += isFlatChk ? checkUnit : checkUnit * billQty;
           notes.push(addonCheckEl.getAttribute('data-addon-label') || 'додаткова опція');
         }
       }
@@ -350,8 +381,11 @@
       const total = printedSubtotal + addonTotal;
       totalEl.textContent = `${total} ₴`;
 
-      const unitSummary = qty > 1 ? ` • ${qty} шт. (база ${baseUnit} ₴/шт.)` : '';
-      if (item.discountHint && qty >= Number(item.discountMinQty || 2)) {
+      if (minBillQty > 0 && qty < minBillQty) {
+        notes.push(`враховано мінімум ${minBillQty} ${qtyUnit}`);
+      }
+      const unitSummary = billQty > 1 ? ` • ${billQty} ${qtyUnit} (${baseUnit} ₴/${qtyUnit.replace('.', '')})` : '';
+      if (item.discountHint && billQty >= Number(item.discountMinQty || 2)) {
         notes.push(item.discountHint);
       }
       if (breakdownEl) {
@@ -369,12 +403,12 @@
         orderBtn.setAttribute('data-order-service', `${servicePrefix}: ${item.label} (${total} ₴)`);
         orderBtn.setAttribute(
           'data-order-note',
-          `Обрано: ${notes.join(', ')}, кількість ${qty} шт. Орієнтовна сума: ${total} ₴.`
+          `Обрано: ${notes.join(', ')}, кількість ${billQty} ${qtyUnit}. Орієнтовна сума: ${total} ₴.`
         );
       }
     };
 
-    [variantEl, qtyEl, addonSelectEl, addonCheckEl, side2El, ownShirtEl, springEl, urgentEl, materialEl].forEach((el) => {
+    [variantEl, qtyEl, addonSelectEl, addonCheckEl, side2El, ownShirtEl, springEl, urgentEl, materialEl, coverPctEl].forEach((el) => {
       if (!el) return;
       el.addEventListener('change', update);
       if (el.tagName === 'INPUT' && el.type === 'number') {
