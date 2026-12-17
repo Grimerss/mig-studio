@@ -218,4 +218,169 @@
     });
     updateCanvasCalc();
   }
+
+  // Unified Data-Driven Product Calculators for Photo Souvenirs
+  function lookupTierPrice(tiers, qty) {
+    const keys = Object.keys(tiers)
+      .map(Number)
+      .sort((a, b) => b - a);
+    for (const k of keys) {
+      if (qty >= k) return Number(tiers[String(k)]);
+    }
+    return Number(tiers[String(keys[keys.length - 1])] || 0);
+  }
+
+  document.querySelectorAll('[data-calc-root]').forEach((root) => {
+    const jsonEl = root.querySelector('[data-calc-json]');
+    if (!jsonEl) return;
+    let config;
+    try {
+      config = JSON.parse(jsonEl.textContent || '{}');
+    } catch {
+      return;
+    }
+
+    const variantEl = root.querySelector('[data-calc-input="variant"]');
+    const qtyEl = root.querySelector('[data-calc-input="qty"]');
+    const addonSelectEl = root.querySelector('[data-calc-input="addon_select"]');
+    const addonCheckEl = root.querySelector('[data-calc-input="addon_check"]');
+    const side2El = root.querySelector('[data-calc-input="side2"]');
+    const ownShirtEl = root.querySelector('[data-calc-input="own_shirt"]');
+    const ownHintEl = root.querySelector('[data-calc-own-hint]');
+    const springEl = root.querySelector('[data-calc-input="spring"]');
+    const springRowEl = root.querySelector('[data-calc-spring-row]');
+    const urgentEl = root.querySelector('[data-calc-input="urgent"]');
+    const materialEl = root.querySelector('[data-calc-input="material"]');
+    const totalEl = root.querySelector('[data-calc-total]');
+    const breakdownEl = root.querySelector('[data-calc-breakdown]');
+    const minNoteEl = root.querySelector('[data-calc-min-note]');
+    const orderBtn = root.querySelector('[data-order-trigger]');
+
+    const update = () => {
+      if (!variantEl || !totalEl) return;
+      const item = (config.variants || []).find((v) => v.id === variantEl.value) || config.variants[0];
+      if (!item) return;
+
+      let qty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
+      if (Number.isNaN(qty) || qty < 1) qty = 1;
+      const maxQty = Number(config.maxQty || 5000);
+      if (qty > maxQty) qty = maxQty;
+
+      let baseUnit = lookupTierPrice(item.tiers, qty);
+      const notes = [item.shortLabel || item.label];
+
+      if (materialEl && materialEl.value) {
+        notes.push(materialEl.options[materialEl.selectedIndex].text.trim());
+      }
+
+      if (side2El) {
+        const hasSide2 = Boolean(item.side2Tiers);
+        side2El.disabled = !hasSide2;
+        if (hasSide2 && side2El.checked) {
+          const s2 = lookupTierPrice(item.side2Tiers, qty);
+          baseUnit += s2;
+          notes.push(`2-га сторона (+${s2} ₴/шт.)`);
+        }
+      }
+
+      if (ownShirtEl) {
+        const mode = item.ownMode || 'none';
+        if (mode === 'none') {
+          ownShirtEl.checked = false;
+          ownShirtEl.disabled = true;
+          if (ownHintEl) {
+            ownHintEl.textContent = 'Тільки на білу двошарову футболку студії';
+            ownHintEl.classList.remove('hidden');
+          }
+        } else if (mode === 'info') {
+          ownShirtEl.disabled = false;
+          if (ownHintEl) {
+            ownHintEl.textContent = ownShirtEl.checked
+              ? 'Можна принести свою футболку з будь-якої тканини (деталі уточнить менеджер)'
+              : '';
+            ownHintEl.classList.toggle('hidden', !ownShirtEl.checked);
+          }
+          if (ownShirtEl.checked) notes.push('на своїй футболці');
+        } else if (mode === 'discount') {
+          ownShirtEl.disabled = false;
+          if (ownHintEl) ownHintEl.classList.add('hidden');
+          if (ownShirtEl.checked) {
+            const disc = Number(item.ownDiscount || 0);
+            baseUnit = Math.max(0, baseUnit - disc);
+            notes.push(`своя ХБ футболка (−${disc} ₴/шт.)`);
+          }
+        }
+      }
+
+      if (springEl && springRowEl) {
+        const allowSpring = Boolean(item.springPrice);
+        springRowEl.classList.toggle('hidden', !allowSpring);
+        if (!allowSpring) {
+          springEl.checked = false;
+        } else if (springEl.checked) {
+          const sp = Number(item.springPrice || 0);
+          baseUnit += sp;
+          notes.push(`пружина з ригелем (+${sp} ₴)`);
+        }
+      }
+
+      let printedSubtotal = baseUnit * qty;
+      if (urgentEl && urgentEl.checked) {
+        printedSubtotal = Math.round(printedSubtotal * 1.5);
+        notes.push(config.urgentLabel || 'терміново (+50%)');
+      }
+
+      let addonTotal = 0;
+      if (addonSelectEl) {
+        const addonVal = Number(addonSelectEl.value || 0);
+        if (addonVal > 0) {
+          addonTotal += addonVal * qty;
+          const optText = addonSelectEl.options[addonSelectEl.selectedIndex].text.trim();
+          notes.push(optText);
+        }
+      }
+      if (addonCheckEl && addonCheckEl.checked) {
+        const checkUnit = Number(addonCheckEl.getAttribute('data-addon-price') || 0);
+        if (checkUnit > 0) {
+          addonTotal += checkUnit * qty;
+          notes.push(addonCheckEl.getAttribute('data-addon-label') || 'додаткова опція');
+        }
+      }
+
+      const total = printedSubtotal + addonTotal;
+      totalEl.textContent = `${total} ₴`;
+
+      const unitSummary = qty > 1 ? ` • ${qty} шт. (база ${baseUnit} ₴/шт.)` : '';
+      if (item.discountHint && qty >= Number(item.discountMinQty || 2)) {
+        notes.push(item.discountHint);
+      }
+      if (breakdownEl) {
+        breakdownEl.textContent = `${notes.join(' • ')}${unitSummary}`;
+      }
+
+      if (minNoteEl) {
+        const minOnline = Number(config.minOnline || 0);
+        const underMin = minOnline > 0 && total < minOnline;
+        minNoteEl.classList.toggle('hidden', !underMin);
+      }
+
+      if (orderBtn) {
+        const servicePrefix = config.orderTitle || 'Замовлення';
+        orderBtn.setAttribute('data-order-service', `${servicePrefix}: ${item.label} (${total} ₴)`);
+        orderBtn.setAttribute(
+          'data-order-note',
+          `Обрано: ${notes.join(', ')}, кількість ${qty} шт. Орієнтовна сума: ${total} ₴.`
+        );
+      }
+    };
+
+    [variantEl, qtyEl, addonSelectEl, addonCheckEl, side2El, ownShirtEl, springEl, urgentEl, materialEl].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('change', update);
+      if (el.tagName === 'INPUT' && el.type === 'number') {
+        el.addEventListener('input', update);
+      }
+    });
+    update();
+  });
 })();
