@@ -2,7 +2,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-tap-highlight-color: rgba(245, 158, 11, 0.2);
   }
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }
 
 details > summary::-webkit-details-marker {

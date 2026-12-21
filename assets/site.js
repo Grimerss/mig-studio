@@ -4,10 +4,25 @@
   // Mobile menu drawer toggle
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileQuickBar = document.getElementById('mobile-quick-bar');
   if (mobileBtn && mobileDrawer) {
+    const mobileBtnIcon = mobileBtn.querySelector('.material-symbols-outlined');
+    const setDrawerState = (open) => {
+      mobileDrawer.classList.toggle('hidden', !open);
+      mobileBtn.setAttribute('aria-expanded', String(open));
+      if (mobileQuickBar) {
+        mobileQuickBar.classList.toggle('hidden', open);
+      }
+      if (mobileBtnIcon) {
+        mobileBtnIcon.textContent = open ? 'close' : 'menu';
+      }
+    };
     mobileBtn.addEventListener('click', () => {
-      const isHidden = mobileDrawer.classList.toggle('hidden');
-      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      const isCurrentlyHidden = mobileDrawer.classList.contains('hidden');
+      setDrawerState(isCurrentlyHidden);
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerState(false));
     });
   }
 
