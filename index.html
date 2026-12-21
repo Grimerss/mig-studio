@@ -38,7 +38,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=83b0ac45">
+  <link rel="stylesheet" href="assets/styles.css?v=c5861443">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,9 +183,9 @@
 <body class="font-sans bg-[#f8fafc] text-slate-800 antialiased selection:bg-amber-100 selection:text-amber-900">
   
 <header class="sticky top-0 z-50 bg-[#f59e0b] text-slate-900 border-b border-amber-600/20 shadow-xs">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-    <a class="flex items-center gap-3 group shrink-0" href="index.html">
-      <img src="assets/images/logo-mig.png" alt="Логотип Фотоательє МІГ" class="w-11 h-11 sm:w-12 sm:h-12 object-contain transition-transform group-hover:scale-105">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
+    <a class="flex items-center gap-2.5 sm:gap-3 group shrink-0" href="index.html">
+      <img src="assets/images/logo-mig.png" alt="Логотип Фотоательє МІГ" class="w-10 h-10 sm:w-12 sm:h-12 object-contain transition-transform group-hover:scale-105">
       <div class="flex flex-col leading-none">
         <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">МІГ</span>
         <span class="text-[10px] uppercase font-bold tracking-[0.14em] text-amber-950/80 mt-0.5">ФОТОАТЕЛЬЄ</span>
@@ -228,55 +228,64 @@
       <a class="px-3 py-2 rounded-xl text-slate-900 hover:bg-white/25 font-medium text-sm transition-colors whitespace-nowrap" href="#locations">Контакти</a>
     </nav>
 
-    <div class="flex items-center gap-2.5 shrink-0">
+    <div class="flex items-center gap-2 shrink-0">
       <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#00382b] text-[#5eead4] border border-[#00281f] shadow-xs font-semibold text-xs whitespace-nowrap">
         <span class="text-amber-400">⚡</span>
         <span>Світло є завжди <span class="hidden 2xl:inline text-teal-200 font-normal">(6 студій)</span></span>
       </div>
-      <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="lg:hidden p-2 rounded-xl text-slate-900 hover:bg-white/25 transition-colors">
+      <a href="tel:+380443327072" aria-label="Зателефонувати (044) 332-70-72" class="sm:hidden w-11 h-11 rounded-xl bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center justify-center shadow-xs transition-colors">
+        <span class="material-symbols-outlined text-[20px] text-amber-400">call</span>
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-900 hover:bg-white/25 transition-colors">
         <span class="material-symbols-outlined text-2xl">menu</span>
       </button>
     </div>
   </div>
 
-  <div id="mobile-drawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg max-h-[80vh] overflow-y-auto">
+  <div id="mobile-drawer" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-7 shadow-xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
     <div class="flex flex-col space-y-1">
-      <a class="px-3 py-2 rounded-lg bg-amber-50 text-amber-700 font-bold text-sm" href="index.html">Головна</a>
+      <a class="min-h-[44px] flex items-center px-3 py-2.5 rounded-lg bg-amber-50 text-amber-700 font-bold text-[15px]" href="index.html">Головна</a>
       
             <div class="pt-1">
-              <button type="button" data-mobile-group-btn="mobile-group-souvenirs" aria-expanded="false" class="w-full px-3 py-2 rounded-lg font-medium text-sm text-slate-800 hover:bg-slate-50 flex items-center justify-between">
+              <button type="button" data-mobile-group-btn="mobile-group-souvenirs" aria-expanded="false" class="w-full min-h-[44px] px-3 py-2.5 rounded-lg font-semibold text-[15px] text-slate-800 hover:bg-slate-50 flex items-center justify-between">
                 <span>Фотосувеніри</span>
-                <span data-chevron class="material-symbols-outlined text-base text-slate-400 transition-transform ">expand_more</span>
+                <span data-chevron class="material-symbols-outlined text-lg text-slate-400 transition-transform ">expand_more</span>
               </button>
               <div id="mobile-group-souvenirs" class="hidden pl-3 pr-1 py-1 space-y-1 border-l-2 border-slate-100 ml-3 mt-1">
-                <a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="chashky-z-foto.html"><span>Чашки (кераміка, хамелеон)</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="futbolky-z-pryntom.html"><span>Футболки з принтом</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="podushky-z-foto.html"><span>Подушки (габардин, плюш, паєтки)</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="druk-na-polotni.html"><span>Друк на натуральному полотні</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="fotopazly.html"><span>Фотопазли</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="fotomahnity.html"><span>Фотомагніти</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="fotokalendari.html"><span>Фотокалендарі (перекидні, плакати)</span></a>
+                <a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="chashky-z-foto.html"><span>Чашки (кераміка, хамелеон)</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="futbolky-z-pryntom.html"><span>Футболки з принтом</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="podushky-z-foto.html"><span>Подушки (габардин, плюш, паєтки)</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="druk-na-polotni.html"><span>Друк на натуральному полотні</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="fotopazly.html"><span>Фотопазли</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="fotomahnity.html"><span>Фотомагніти</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="fotokalendari.html"><span>Фотокалендарі (перекидні, плакати)</span></a>
               </div>
             </div>
             
             <div class="pt-1">
-              <button type="button" data-mobile-group-btn="mobile-group-photo_services" aria-expanded="false" class="w-full px-3 py-2 rounded-lg font-medium text-sm text-slate-800 hover:bg-slate-50 flex items-center justify-between">
+              <button type="button" data-mobile-group-btn="mobile-group-photo_services" aria-expanded="false" class="w-full min-h-[44px] px-3 py-2.5 rounded-lg font-semibold text-[15px] text-slate-800 hover:bg-slate-50 flex items-center justify-between">
                 <span>Фотопослуги</span>
-                <span data-chevron class="material-symbols-outlined text-base text-slate-400 transition-transform ">expand_more</span>
+                <span data-chevron class="material-symbols-outlined text-lg text-slate-400 transition-transform ">expand_more</span>
               </button>
               <div id="mobile-group-photo_services" class="hidden pl-3 pr-1 py-1 space-y-1 border-l-2 border-slate-100 ml-3 mt-1">
-                <a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="foto-na-dokumenty.html"><span>Фото на документи (за 5–7 хв)</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="druk-fotografiy.html"><span>Друк ваших фото</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="fotoknyhy.html"><span>Фотокниги з фотографій</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="foto-na-pamyatnyk.html"><span>Фото на пам’ятник (кераміка, метал)</span></a>
+                <a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="foto-na-dokumenty.html"><span>Фото на документи (за 5–7 хв)</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="druk-fotografiy.html"><span>Друк ваших фото</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="fotoknyhy.html"><span>Фотокниги з фотографій</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="foto-na-pamyatnyk.html"><span>Фото на пам’ятник (кераміка, метал)</span></a>
               </div>
             </div>
             
             <div class="pt-1">
-              <button type="button" data-mobile-group-btn="mobile-group-print_services" aria-expanded="false" class="w-full px-3 py-2 rounded-lg font-medium text-sm text-slate-800 hover:bg-slate-50 flex items-center justify-between">
+              <button type="button" data-mobile-group-btn="mobile-group-print_services" aria-expanded="false" class="w-full min-h-[44px] px-3 py-2.5 rounded-lg font-semibold text-[15px] text-slate-800 hover:bg-slate-50 flex items-center justify-between">
                 <span>Друк і послуги</span>
-                <span data-chevron class="material-symbols-outlined text-base text-slate-400 transition-transform ">expand_more</span>
+                <span data-chevron class="material-symbols-outlined text-lg text-slate-400 transition-transform ">expand_more</span>
               </button>
               <div id="mobile-group-print_services" class="hidden pl-3 pr-1 py-1 space-y-1 border-l-2 border-slate-100 ml-3 mt-1">
-                <a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="dyzaynerski-poslugy.html"><span>Дизайнерські послуги та ретуш</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="otsyfrovka-video.html"><span>Оцифровка відеокасет (VHS)</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="skanuvannya-plivky.html"><span>Сканування фотоплівки та А6–А0</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="laminuvannya.html"><span>Ламінація документів до А3</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="broshuruvannya.html"><span>Брошурування на пластик/метал</span></a><a class="flex items-center justify-between py-1.5 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100" href="korporatyvni-podarunky.html"><span>ОПТ та корпоративні замовлення</span></a>
+                <a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="dyzaynerski-poslugy.html"><span>Дизайнерські послуги та ретуш</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="otsyfrovka-video.html"><span>Оцифровка відеокасет (VHS)</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="skanuvannya-plivky.html"><span>Сканування фотоплівки та А6–А0</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="laminuvannya.html"><span>Ламінація документів до А3</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="broshuruvannya.html"><span>Брошурування на пластик/метал</span></a><a class="flex items-center justify-between min-h-[42px] py-2 px-3 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100" href="korporatyvni-podarunky.html"><span>ОПТ та корпоративні замовлення</span></a>
               </div>
             </div>
             
-      <a class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium text-sm" href="#locations">6 студій у Києві</a>
-      <div class="pt-3 mt-2 border-t border-slate-100 flex items-center gap-2 text-xs text-emerald-800 bg-emerald-50 px-3 py-2 rounded-lg font-medium">
-        <span>⚡</span>
-        <span>В нас завжди є світло — працюємо під час відключень</span>
+      <a class="min-h-[44px] flex items-center px-3 py-2.5 rounded-lg text-slate-800 hover:bg-slate-50 font-semibold text-[15px]" href="#locations">6 студій у Києві</a>
+      <div class="pt-3 mt-2 border-t border-slate-100 space-y-2.5">
+        <a href="tel:+380443327072" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-slate-900 font-bold text-sm flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-amber-600">call</span>
+          <span>Зателефонувати: (044) 332-70-72</span>
+        </a>
+        <div class="flex items-center gap-2 text-xs text-emerald-800 bg-emerald-50 px-3 py-2.5 rounded-lg font-medium">
+          <span>⚡</span>
+          <span>В нас завжди є світло — працюємо під час відключень</span>
+        </div>
       </div>
     </div>
   </div>
@@ -285,7 +294,7 @@
   <main>
     
 <!-- HERO SECTION -->
-<section class="relative py-14 md:py-20 overflow-hidden bg-[#f8fafc]">
+<section class="relative py-9 sm:py-14 md:py-20 overflow-hidden bg-[#f8fafc]">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0">
     <img src="assets/images/hero-bg.jpg?v=95b9c757" alt="" class="w-full h-full object-cover object-[50%_40%]" fetchpriority="high" decoding="async">
     <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-white/55 to-[#f8fafc]/95"></div>
@@ -296,57 +305,57 @@
       Швидкі фотопослуги та фотоподарунки у Києві
     </h1>
 
-    <p class="mt-4 text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl mx-auto">
+    <p class="mt-3.5 sm:mt-4 text-sm sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl mx-auto">
       Фото на документи, друк Fuji, полотна та сувеніри — у 6 студіях Києва або з доставкою по Україні.
     </p>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3.5 items-center">
-      <button type="button" data-order-trigger data-order-service="Швидке замовлення фотопослуг" data-order-note="Оберіть зручну студію у Києві для запису або швидкого замовлення." class="px-7 py-3.5 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-3.5 items-stretch sm:items-center">
+      <button type="button" data-order-trigger data-order-service="Швидке замовлення фотопослуг" data-order-note="Оберіть зручну студію у Києві для запису або швидкого замовлення." class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-base sm:text-base shadow-lg shadow-amber-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] inline-flex items-center justify-center">
         Замовити онлайн
       </button>
-      <a class="px-7 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-800 font-semibold text-sm sm:text-base shadow-xs hover:bg-slate-50 transition-all" href="#locations">
+      <a class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-800 font-semibold text-base sm:text-base shadow-xs hover:bg-slate-50 transition-all inline-flex items-center justify-center" href="#locations">
         Знайти найближчу студію
       </a>
     </div>
 
-    <div class="mt-11 grid grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-4xl mx-auto text-left">
-      <div class="bg-white/95 p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-[19px]">bolt</span>
+    <div class="mt-8 sm:mt-11 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-4xl mx-auto text-left">
+      <div class="bg-white/95 p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] sm:text-[19px]">bolt</span>
         </div>
         <div>
           <div class="text-xs font-bold text-slate-900">Світло є завжди</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Резервне живлення</div>
+          <div class="text-xs text-slate-500 mt-0.5 leading-snug">Резервне живлення</div>
         </div>
       </div>
 
-      <div class="bg-white/95 p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-[19px]">schedule</span>
+      <div class="bg-white/95 p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] sm:text-[19px]">schedule</span>
         </div>
         <div>
           <div class="text-xs font-bold text-slate-900">Від 5–7 хвилин</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Фото на документи</div>
+          <div class="text-xs text-slate-500 mt-0.5 leading-snug">Фото на документи</div>
         </div>
       </div>
 
-      <div class="bg-white/95 p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-[19px]">local_shipping</span>
+      <div class="bg-white/95 p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] sm:text-[19px]">local_shipping</span>
         </div>
         <div>
           <div class="text-xs font-bold text-slate-900">Самовивіз 0 ₴</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">НП, Meest</div>
+          <div class="text-xs text-slate-500 mt-0.5 leading-snug">НП, Meest</div>
         </div>
       </div>
 
-      <div class="bg-white/95 p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3">
-        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-[19px]">location_on</span>
+      <div class="bg-white/95 p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-2.5 sm:gap-3">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px] sm:text-[19px]">location_on</span>
         </div>
         <div>
           <div class="text-xs font-bold text-slate-900">6 студій у Києві</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Біля станцій метро</div>
+          <div class="text-xs text-slate-500 mt-0.5 leading-snug">Біля станцій метро</div>
         </div>
       </div>
     </div>
@@ -354,40 +363,40 @@
 </section>
 
 <!-- POPULAR PRODUCTS & SERVICES -->
-<section class="py-14 sm:py-16 bg-[#f8fafc] border-t border-slate-200/60" id="popular">
+<section class="py-10 sm:py-16 bg-[#f8fafc] border-t border-slate-200/60" id="popular">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="mb-8">
+    <div class="mb-6 sm:mb-8">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-600">топ-3 напрямки</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Популярні товари та послуги</h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
       
             <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-300/80 transition-all overflow-hidden flex flex-col">
               <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="foto-na-dokumenty.html">
                 <img src="assets/images/card-docs.jpg?v=897c7aeb" alt="Аркуш готових фотографій на документи поруч із паспортом" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between gap-3 mb-3.5">
-                    <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-amber-50 text-amber-800 border-amber-200/70">За 5–7 хв</span>
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-2.5 py-1 rounded-full border text-xs font-bold bg-amber-50 text-amber-800 border-amber-200/70">За 5–7 хв</span>
                     <div class="text-right shrink-0">
                       <div class="text-lg font-extrabold text-slate-900 leading-tight">від 200 ₴</div>
-                      <div class="text-[11px] text-slate-400 mt-0.5">4–6 фото в блоці</div>
+                      <div class="text-xs text-slate-400 mt-0.5">4–6 фото в блоці</div>
                     </div>
                   </div>
 
                   <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">Фото на документи (паспорт / віза)</h3>
                   <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Студійне світло, вибір кращого кадру та ретуш за стандартами ДМС і консульств.</p>
 
-                  <div class="mt-4 flex flex-wrap gap-2">
+                  <div class="mt-3.5 sm:mt-4 flex flex-wrap gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">Без запису</span><span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">Ретуш 90 ₴</span>
                   </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <a class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors" href="foto-na-dokumenty.html">Детальніше</a>
-                  <button type="button" data-order-trigger data-order-service="Фото на документи (комплект від 200 ₴)" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs font-bold shadow-xs transition-colors">Замовити</button>
+                <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5 sm:gap-3">
+                  <a class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors" href="foto-na-dokumenty.html">Детальніше</a>
+                  <button type="button" data-order-trigger data-order-service="Фото на документи (комплект від 200 ₴)" class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">Замовити</button>
                 </div>
               </div>
             </article>
@@ -396,27 +405,27 @@
               <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="chashky-z-foto.html">
                 <img src="assets/images/card-mug.jpg?v=af68fef5" alt="Біла керамічна чашка з надрукованим сімейним фото на столі" class="w-full h-full object-cover object-[50%_45%] group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between gap-3 mb-3.5">
-                    <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-emerald-50 text-emerald-800 border-emerald-200/70">2–3 робочі дні</span>
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-2.5 py-1 rounded-full border text-xs font-bold bg-emerald-50 text-emerald-800 border-emerald-200/70">2–3 робочі дні</span>
                     <div class="text-right shrink-0">
                       <div class="text-lg font-extrabold text-slate-900 leading-tight">від 200 ₴</div>
-                      <div class="text-[11px] text-slate-400 mt-0.5">кераміка 330 мл</div>
+                      <div class="text-xs text-slate-400 mt-0.5">кераміка 330 мл</div>
                     </div>
                   </div>
 
                   <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">Чашка з фото</h3>
                   <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Стійкий сублімаційний друк еко-чорнилами. Доступні білі, кольорові та Хамелеон.</p>
 
-                  <div class="mt-4 flex flex-wrap gap-2">
+                  <div class="mt-3.5 sm:mt-4 flex flex-wrap gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">330 та 425 мл</span><span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">Опт і роздріб</span>
                   </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <a class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors" href="chashky-z-foto.html">Детальніше</a>
-                  <button type="button" data-order-trigger data-order-service="Чашка з фото (від 200 ₴)" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs font-bold shadow-xs transition-colors">Замовити</button>
+                <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5 sm:gap-3">
+                  <a class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors" href="chashky-z-foto.html">Детальніше</a>
+                  <button type="button" data-order-trigger data-order-service="Чашка з фото (від 200 ₴)" class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">Замовити</button>
                 </div>
               </div>
             </article>
@@ -425,27 +434,27 @@
               <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="druk-na-polotni.html">
                 <img src="assets/images/card-canvas.jpg?v=c8352a71" alt="Готова картина з фото на натуральному полотні в інтер’єрі вітальні" class="w-full h-full object-cover object-[50%_42%] group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <div class="flex items-center justify-between gap-3 mb-3.5">
-                    <span class="px-2.5 py-1 rounded-full border text-[11px] font-bold bg-blue-50 text-blue-700 border-blue-200/70">Натуральний холст</span>
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="px-2.5 py-1 rounded-full border text-xs font-bold bg-blue-50 text-blue-700 border-blue-200/70">Натуральний холст</span>
                     <div class="text-right shrink-0">
                       <div class="text-lg font-extrabold text-slate-900 leading-tight">від 390 ₴</div>
-                      <div class="text-[11px] text-slate-400 mt-0.5">розмір 20×30 см</div>
+                      <div class="text-xs text-slate-400 mt-0.5">розмір 20×30 см</div>
                     </div>
                   </div>
 
                   <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">Друк фото на полотні</h3>
                   <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Натуральний бавовняний холст на дерев&#x27;яному підрамнику зі стандартною або галерейною натяжкою.</p>
 
-                  <div class="mt-4 flex flex-wrap gap-2">
+                  <div class="mt-3.5 sm:mt-4 flex flex-wrap gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">До 130×160 см</span><span class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-medium text-slate-600">Кріплення в комплекті</span>
                   </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <a class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors" href="druk-na-polotni.html">Детальніше</a>
-                  <button type="button" data-order-trigger data-order-service="Друк фото на полотні (від 390 ₴)" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs font-bold shadow-xs transition-colors">Замовити</button>
+                <div class="mt-5 sm:mt-6 pt-4 border-t border-slate-100 flex items-center gap-2.5 sm:gap-3">
+                  <a class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors" href="druk-na-polotni.html">Детальніше</a>
+                  <button type="button" data-order-trigger data-order-service="Друк фото на полотні (від 390 ₴)" class="flex-1 min-h-[44px] inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">Замовити</button>
                 </div>
               </div>
             </article>
@@ -455,9 +464,9 @@
 </section>
 
 <!-- PHOTO GIFTS GRID (First 4 from Фотосувеніри) -->
-<section class="py-14 border-t border-slate-200/60 bg-white">
+<section class="py-10 sm:py-14 border-t border-slate-200/60 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-amber-600">фотосувеніри</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Виготовлення фотоподарунків</h2>
@@ -467,21 +476,21 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
       
             <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-200 transition-all overflow-hidden flex flex-col">
-              <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="chashky-z-foto.html">
+              <a class="block aspect-[16/9] sm:aspect-[16/10] bg-slate-100 overflow-hidden" href="chashky-z-foto.html">
                 <img src="assets/images/card-mug.jpg?v=af68fef5" alt="Чашка з індивідуальним фото на дерев’яному столі" class="w-full h-full object-cover object-[50%_45%] group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-3">Чашки з фото</h3>
-                  <ul class="space-y-2 text-xs text-slate-600">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-2.5 sm:mb-3">Чашки з фото</h3>
+                  <ul class="space-y-1.5 sm:space-y-2 text-xs text-slate-600">
                     <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>Кераміка 330 мл та 425 мл (від 200 ₴)</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>Білі, кольорові та магічні «Хамелеон»</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>Пивний келих, парні з сердечками</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span><span>Термін виготовлення: 2–3 робочі дні</span></li>
                   </ul>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100">
-                  <a class="text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="chashky-z-foto.html">
+                <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
+                  <a class="min-h-[40px] py-1.5 text-sm sm:text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="chashky-z-foto.html">
                     Детальніше →
                   </a>
                 </div>
@@ -489,18 +498,18 @@
             </article>
             
             <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-200 transition-all overflow-hidden flex flex-col">
-              <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="futbolky-z-pryntom.html">
+              <a class="block aspect-[16/9] sm:aspect-[16/10] bg-slate-100 overflow-hidden" href="futbolky-z-pryntom.html">
                 <img src="assets/images/card-shirt.jpg?v=bc109194" alt="Біла футболка з яскравим пейзажним фотопринтом" class="w-full h-full object-cover object-[50%_40%] group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-3">Футболки з принтом</h3>
-                  <ul class="space-y-2 text-xs text-slate-600">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-2.5 sm:mb-3">Футболки з принтом</h3>
+                  <ul class="space-y-1.5 sm:space-y-2 text-xs text-slate-600">
                     <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span><span>Сублімаційний, термо- та прямий друк</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span><span>Чоловічі, жіночі, дитячі (XS–XXXL)</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span><span>Формати принта А4 та А3 (від 680 ₴)</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span><span>Можливий друк на вашій футболці</span></li>
                   </ul>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100">
-                  <a class="text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="futbolky-z-pryntom.html">
+                <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
+                  <a class="min-h-[40px] py-1.5 text-sm sm:text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="futbolky-z-pryntom.html">
                     Детальніше →
                   </a>
                 </div>
@@ -508,18 +517,18 @@
             </article>
             
             <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-200 transition-all overflow-hidden flex flex-col">
-              <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="podushky-z-foto.html">
+              <a class="block aspect-[16/9] sm:aspect-[16/10] bg-slate-100 overflow-hidden" href="podushky-z-foto.html">
                 <img src="assets/images/card-pillow.jpg?v=d1af9b2e" alt="Декоративна фотоподушка з повним фотопринтом на дивані" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-3">Подушки з фото</h3>
-                  <ul class="space-y-2 text-xs text-slate-600">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-2.5 sm:mb-3">Подушки з фото</h3>
+                  <ul class="space-y-1.5 sm:space-y-2 text-xs text-slate-600">
                     <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span>Матеріали: габардин, плюш або паєтки</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span>Розміри 35×35 та 40×40 см (від 530 ₴)</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span>Односторонній та двосторонній друк</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span><span>Наповнювач холлофайбер, 1–2 роб. дні</span></li>
                   </ul>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100">
-                  <a class="text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="podushky-z-foto.html">
+                <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
+                  <a class="min-h-[40px] py-1.5 text-sm sm:text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="podushky-z-foto.html">
                     Детальніше →
                   </a>
                 </div>
@@ -527,18 +536,18 @@
             </article>
             
             <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-amber-200 transition-all overflow-hidden flex flex-col">
-              <a class="block aspect-[16/10] bg-slate-100 overflow-hidden" href="druk-na-polotni.html">
+              <a class="block aspect-[16/9] sm:aspect-[16/10] bg-slate-100 overflow-hidden" href="druk-na-polotni.html">
                 <img src="assets/images/card-canvas.jpg?v=c8352a71" alt="Картина на натуральному полотні на стіні в світлій кімнаті" class="w-full h-full object-cover object-[50%_42%] group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" decoding="async">
               </a>
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-3">Друк на полотні</h3>
-                  <ul class="space-y-2 text-xs text-slate-600">
+                  <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-2.5 sm:mb-3">Друк на полотні</h3>
+                  <ul class="space-y-1.5 sm:space-y-2 text-xs text-slate-600">
                     <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span><span>Натуральне бавовняне полотно (від 390 ₴)</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span><span>Формати від 20×30 до 130×160 см</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span><span>Стандартна та галерейна натяжка</span></li><li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0"></span><span>Захисний лак та кріплення в комплекті</span></li>
                   </ul>
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-100">
-                  <a class="text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="druk-na-polotni.html">
+                <div class="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100">
+                  <a class="min-h-[40px] py-1.5 text-sm sm:text-xs font-bold text-amber-600 hover:text-amber-700 inline-flex items-center gap-1" href="druk-na-polotni.html">
                     Дивитись прайс →
                   </a>
                 </div>
@@ -550,226 +559,226 @@
 </section>
 
 
-<section class="py-14 sm:py-16 bg-[#f4f7fa] border-t border-slate-200/60" id="locations">
+<section class="py-10 sm:py-16 bg-[#f4f7fa] border-t border-slate-200/60" id="locations">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-600">контакти та філії</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">6 фотоательє МІГ у Києві</h2>
       <p class="text-xs sm:text-sm text-slate-500 mt-2">Якщо не встигаємо відповісти на дзвінок — сміливо пишіть у Viber або Telegram за вказаними номерами студій.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       
-            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">subway</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">Метроград (Бессарабка)</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">Бессарабська площа, ТРК «Метроград», б-р Тараса Шевченка, 2/54</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">500 м від м. Театральна, Хрещатик, Палац Спорту та пл. Українських Героїв</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">Бессарабська площа, ТРК «Метроград», б-р Тараса Шевченка, 2/54</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">500 м від м. Театральна, Хрещатик, Палац Спорту та пл. Українських Героїв</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Пт: 9:00–21:00, Сб–Нд: 10:00–21:00</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380639995708" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (063) 999-57-08</a><span class="text-[11px] text-slate-500">(Viber / Telegram)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380639995708" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (063) 999-57-08</a><span class="text-xs sm:text-[11px] text-slate-500">(Viber / Telegram)</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:mig0639995708@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">mig0639995708@gmail.com</a>
+                    <a href="mailto:mig0639995708@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">mig0639995708@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.442832,30.520185" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.442832,30.520185" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
             </article>
             
-            <article data-branch-card data-bank="left" data-weekends="false" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="left" data-weekends="false" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">subway</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">м. Лівобережна</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Лівий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Лівий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Раїси Окіпної, 4Б, Бізнес-центр, 3 поверх, офіс 36А</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">300 м від м. Лівобережна (повз готель «Турист», 3-поверхова будівля за житловим будинком)</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Раїси Окіпної, 4Б, Бізнес-центр, 3 поверх, офіс 36А</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">300 м від м. Лівобережна (повз готель «Турист», 3-поверхова будівля за житловим будинком)</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Пт: 9:00–18:00 (без перерви), Сб–Нд: вихідний</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380636089661" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (063) 608-96-61</a><span class="text-[11px] text-slate-500">(Viber / Telegram)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380443327072" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (044) 332-70-72</a><span class="text-[11px] text-slate-500">(Міський)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380636089661" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (063) 608-96-61</a><span class="text-xs sm:text-[11px] text-slate-500">(Viber / Telegram)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380443327072" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (044) 332-70-72</a><span class="text-xs sm:text-[11px] text-slate-500">(Міський)</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:mig0636089661@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">mig0636089661@gmail.com</a>
+                    <a href="mailto:mig0636089661@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">mig0636089661@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.450427,30.591887" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.450427,30.591887" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
             </article>
             
-            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">subway</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">м. Шулявська</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Олександра Довженка, 1В, ТЦ «Точка», 2 поверх</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">50 м від м. Шулявська (вхід з протилежного боку від метро, 2 поверх біля ескалатора)</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Олександра Довженка, 1В, ТЦ «Точка», 2 поверх</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">50 м від м. Шулявська (вхід з протилежного боку від метро, 2 поверх біля ескалатора)</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Нд: 9:00–20:00 (щодня)</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380991019742" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (099) 101-97-42</a><span class="text-[11px] text-slate-500">(Viber / Telegram)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380991019742" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (099) 101-97-42</a><span class="text-xs sm:text-[11px] text-slate-500">(Viber / Telegram)</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:migstudio3@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">migstudio3@gmail.com</a>
+                    <a href="mailto:migstudio3@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">migstudio3@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.455149,30.446064" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.455149,30.446064" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
             </article>
             
-            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">subway</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">м. Золоті Ворота</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Івана Франка, 34/33</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">500 м від м. Золоті Ворота та м. Університет, поряд з м. Театральна</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Івана Франка, 34/33</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">500 м від м. Золоті Ворота та м. Університет, поряд з м. Театральна</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Пт: 8:30–19:30, Сб–Нд: 9:30–19:30</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380971487338" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (097) 148-73-38</a><span class="text-[11px] text-slate-500">(Viber / Telegram)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380971487338" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (097) 148-73-38</a><span class="text-xs sm:text-[11px] text-slate-500">(Viber / Telegram)</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:mig0971487338@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">mig0971487338@gmail.com</a>
+                    <a href="mailto:mig0971487338@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">mig0971487338@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.446644,30.508463" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.446644,30.508463" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
             </article>
             
-            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="right" data-weekends="true" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">subway</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">м. Лук&#x27;янівська</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Правий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Деревлянська, 2/6</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">Між м. Лук&#x27;янівська та Дорогожичі, зуп. «Вул. Деревлянська», ліворуч від аптеки</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">вул. Деревлянська, 2/6</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">Між м. Лук&#x27;янівська та Дорогожичі, зуп. «Вул. Деревлянська», ліворуч від аптеки</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Пт: 9:00–18:15, Сб: 10:00–16:00, Нд: вихідний</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380950611306" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (095) 061-13-06</a><span class="text-[11px] text-slate-500">(Фотограф)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380993605611" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (099) 360-56-11</a><span class="text-[11px] text-slate-500">(Дизайнер (Viber/TG/WA))</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380950611306" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (095) 061-13-06</a><span class="text-xs sm:text-[11px] text-slate-500">(Фотограф)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380993605611" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (099) 360-56-11</a><span class="text-xs sm:text-[11px] text-slate-500">(Дизайнер (Viber/TG/WA))</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:mig0950611306@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">mig0950611306@gmail.com</a>
+                    <a href="mailto:mig0950611306@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">mig0950611306@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.468574,30.470078" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.468574,30.470078" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
             </article>
             
-            <article data-branch-card data-bank="left" data-weekends="false" class="branch-card bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
+            <article data-branch-card data-bank="left" data-weekends="false" class="branch-card bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
                   <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                       <span class="material-symbols-outlined text-2xl">directions_bus</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">ж/м Троєщина</h3>
                   </div>
-                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Лівий берег</span>
+                  <span class="px-2.5 py-1 rounded-md text-xs sm:text-[11px] font-semibold bg-slate-100 text-slate-600 shrink-0">Лівий берег</span>
                 </div>
-                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">просп. Червоної Калини, 26-Д, ТЦ «МАЯК»</p>
-                <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">В одному приміщенні з «Еко Маркет», 200 м від вул. Рейгана</p>
-                <div class="space-y-2 text-xs text-slate-700">
+                <p class="text-sm sm:text-sm font-medium text-slate-800 leading-relaxed">просп. Червоної Калини, 26-Д, ТЦ «МАЯК»</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3.5 sm:mb-4 leading-relaxed">В одному приміщенні з «Еко Маркет», 200 м від вул. Рейгана</p>
+                <div class="space-y-1.5 sm:space-y-2 text-xs text-slate-700">
                   <div class="flex items-start gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">schedule</span>
                     <span>Пн–Пт: 9:00–19:00 (без перерви)</span>
                   </div>
-                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380960115048" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (096) 011-50-48</a><span class="text-[11px] text-slate-500">(Студія)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380939030082" class="font-semibold text-slate-900 hover:text-amber-600 transition-colors">+38 (093) 903-00-82</a><span class="text-[11px] text-slate-500">(Viber / Telegram)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380960115048" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (096) 011-50-48</a><span class="text-xs sm:text-[11px] text-slate-500">(Студія)</span></div><div class="flex items-center gap-2 flex-wrap"><span class="material-symbols-outlined text-base text-amber-600">call</span><a href="tel:+380939030082" class="py-1 inline-block font-semibold text-sm sm:text-xs text-slate-900 hover:text-amber-600 transition-colors">+38 (093) 903-00-82</a><span class="text-xs sm:text-[11px] text-slate-500">(Viber / Telegram)</span></div>
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base text-amber-600 shrink-0">mail</span>
-                    <a href="mailto:fotoatelemig@gmail.com" class="text-slate-600 hover:text-amber-600 transition-colors truncate">fotoatelemig@gmail.com</a>
+                    <a href="mailto:fotoatelemig@gmail.com" class="py-1 inline-block text-slate-600 hover:text-amber-600 transition-colors truncate">fotoatelemig@gmail.com</a>
                   </div>
                 </div>
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
+              <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs gap-2">
                 <span class="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   Світло є завжди
                 </span>
-                <a class="text-slate-800 hover:text-amber-600 font-bold flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.498828,30.603767" target="_blank" rel="noopener noreferrer">
+                <a class="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold inline-flex items-center gap-1 transition-colors" href="https://www.google.com/maps/search/?api=1&amp;query=50.498828,30.603767" target="_blank" rel="noopener noreferrer">
                   На карті <span class="text-sm">→</span>
                 </a>
               </div>
@@ -781,9 +790,9 @@
 
 
 <!-- FAQ SECTION -->
-<section class="py-16 bg-white border-t border-slate-200/60">
+<section class="py-10 sm:py-16 bg-white border-t border-slate-200/60">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-10">
+    <div class="text-center mb-7 sm:mb-10">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-600">відповідаємо чесно</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Часті запитання про фотопослуги</h2>
       <p class="mt-2 text-xs sm:text-sm text-slate-500">
@@ -840,11 +849,11 @@
     <p class="text-xs sm:text-sm text-slate-600 mt-1">Якщо не знайшли відповіді — підкажемо точну ціну, формат та терміни.</p>
   </div>
   <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-    <button type="button" data-order-trigger data-order-service="Консультація Фотоательє МІГ" data-order-note="Оберіть найближчу студію у Києві — дамо відповідь телефоном, у Viber, Telegram або на пошту." class="px-5 py-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2">
+    <button type="button" data-order-trigger data-order-service="Консультація Фотоательє МІГ" data-order-note="Оберіть найближчу студію у Києві — дамо відповідь телефоном, у Viber, Telegram або на пошту." class="min-h-[46px] px-5 py-3 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-sm shadow-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2">
       <span class="material-symbols-outlined text-[18px]">forum</span>
       <span>Зв’язатися з нами</span>
     </button>
-    <a href="tel:+380443327072" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-1.5">
+    <a href="tel:+380443327072" class="min-h-[46px] px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-sm transition-colors inline-flex items-center justify-center gap-1.5">
       <span class="material-symbols-outlined text-[17px] text-amber-600">call</span>
       <span>(044) 332-70-72</span>
     </a>
@@ -855,7 +864,7 @@
 </section>
 
 <!-- SEO SECTION -->
-<section class="py-12 bg-[#f3f4f6] border-t border-slate-200">
+<section class="py-9 sm:py-12 bg-[#f3f4f6] border-t border-slate-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide mb-3">
       ФОТОАТЕЛЬЄ МІГ У КИЄВІ: ОПЕРАТИВНІСТЬ, ДОСВІД ТА ЯКІСТЬ
@@ -872,47 +881,47 @@
 </section>
 
     
-<section id="callback-form" class="py-12 sm:py-14 bg-white border-t border-slate-200">
+<section id="callback-form" class="py-10 sm:py-14 bg-white border-t border-slate-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center bg-[#f8fafc] border border-slate-200/90 rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm">
       <div class="lg:col-span-5">
         <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600">Зворотний зв’язок</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">Залиште номер — передзвонимо за 10 хвилин</h2>
-        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+        <h2 class="mt-1.5 text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">Залиште номер — передзвонимо за 10 хвилин</h2>
+        <p class="mt-2.5 sm:mt-3 text-sm text-slate-600 leading-relaxed">
           Підкажемо точну вартість, допоможемо оформити замовлення або надіслати фотографії у друк.
         </p>
-        <div class="mt-5 pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
-          <a href="tel:+380443327072" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-xs sm:text-sm font-bold text-slate-800 transition-colors">
-            <span class="material-symbols-outlined text-[17px] text-amber-600">call</span>
+        <div class="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <a href="tel:+380443327072" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-sm font-bold text-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-amber-600">call</span>
             <span>(044) 332-70-72</span>
           </a>
-          <a href="mailto:info24mig@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
-            <span class="material-symbols-outlined text-[17px] text-slate-500">mail</span>
+          <a href="mailto:info24mig@gmail.com" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-sm font-semibold text-slate-700 transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-slate-500">mail</span>
             <span>info24mig@gmail.com</span>
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-7">
-        <form data-callback-form novalidate class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form data-callback-form novalidate class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             <div>
               <label for="callback-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Номер телефону <span class="text-amber-600">*</span>
               </label>
-              <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__" class="w-full h-12 sm:h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
               <p data-callback-error class="hidden mt-1.5 text-xs font-medium text-rose-600"></p>
             </div>
             <div>
               <label for="callback-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Ваше ім’я</label>
-              <input id="callback-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися?" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="callback-name" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися?" class="w-full h-12 sm:h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-3.5 sm:mt-4">
             <div>
               <label for="callback-branch" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Зручна студія або доставка</label>
-              <select id="callback-branch" name="branch" class="w-full h-11 rounded-xl border border-slate-300 bg-white bg-none pl-3.5 pr-8 text-sm text-slate-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <select id="callback-branch" name="branch" class="w-full h-12 sm:h-11 rounded-xl border border-slate-300 bg-white bg-none pl-3.5 pr-9 text-base sm:text-sm text-slate-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
                 <option value="Будь-яка студія / підказати">Підкажіть найближчу студію</option>
                 <option value="Метроград (Бессарабка)">Метроград (Бессарабка)</option>
 <option value="м. Лівобережна">м. Лівобережна</option>
@@ -927,28 +936,28 @@
               <label for="callback-comment" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Що цікавить? <span class="font-normal text-slate-400">(необов’язково)</span>
               </label>
-              <input id="callback-comment" name="comment" type="text" placeholder="Полотно, чашка, документи..." class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
+              <input id="callback-comment" name="comment" type="text" placeholder="Полотно, чашка, документи..." class="w-full h-12 sm:h-11 rounded-xl border border-slate-300 bg-white px-3.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200">
             </div>
           </div>
 
-          <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <button type="submit" data-callback-submit class="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-bold text-sm shadow-sm transition-colors cursor-pointer">
+          <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <button type="submit" data-callback-submit class="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 px-6 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-bold text-base sm:text-sm shadow-sm transition-colors cursor-pointer">
               <span class="material-symbols-outlined text-[18px]">call</span>
               <span>Передзвоніть мені</span>
             </button>
-            <span class="text-xs text-slate-500">Працюємо щодня у 6 студіях Києва</span>
+            <span class="text-xs text-slate-500 text-center sm:text-left">Працюємо щодня у 6 студіях Києва</span>
           </div>
 
           <div data-callback-result class="hidden mt-4 rounded-xl border p-4 text-sm text-slate-800" role="status" aria-live="polite">
             <div class="font-bold text-slate-900" data-callback-result-title></div>
             <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed" data-callback-result-text></p>
-            <div data-callback-actions class="mt-3 flex flex-wrap items-center gap-2.5">
-              <a data-callback-mailto href="mailto:info24mig@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
-                <span class="material-symbols-outlined text-[15px]">mail</span>
+            <div data-callback-actions class="mt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+              <a data-callback-mailto href="mailto:info24mig@gmail.com" class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
                 <span>Надіслати на E-mail</span>
               </a>
-              <button type="button" data-callback-copy class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-colors cursor-pointer">
-                <span class="material-symbols-outlined text-[15px]">content_copy</span>
+              <button type="button" data-callback-copy class="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
                 <span>Скопіювати для Viber / Telegram</span>
               </button>
             </div>
@@ -962,10 +971,10 @@
 
   </main>
   
-<footer class="bg-[#0b101b] text-slate-300 pt-14 pb-8 border-t border-slate-800">
+<footer class="bg-[#0b101b] text-slate-300 pt-10 sm:pt-14 pb-24 lg:pb-8 border-t border-slate-800">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
-      <div class="lg:col-span-2 flex flex-col pr-4">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-7 sm:gap-8 lg:gap-10 pb-8 sm:pb-12 border-b border-slate-800/80">
+      <div class="col-span-2 lg:col-span-2 flex flex-col sm:pr-4">
         <a href="index.html" class="flex items-center gap-3 w-fit">
           <img src="assets/images/logo-mig.png" alt="Логотип Фотоательє МІГ" class="w-11 h-11 object-contain brightness-0 invert">
           <div class="flex items-baseline gap-1">
@@ -973,79 +982,93 @@
             <span class="font-extrabold text-xl tracking-tight text-[#f59e0b]">МІГ</span>
           </div>
         </a>
-        <p class="mt-4 text-xs text-slate-400 leading-relaxed max-w-sm">
+        <p class="mt-3.5 text-xs text-slate-400 leading-relaxed max-w-sm">
           Мережа фотоательє у Києві з 2008 року: термінові фото на документи, лабораторний фотодрук, друк на полотні, фотоподарунки та оцифровка архівів.
         </p>
-        <div class="mt-5 space-y-2 text-xs text-slate-300">
+        <div class="mt-4 space-y-1.5 text-xs text-slate-300">
           <div class="flex items-start gap-2">
-            <span class="material-symbols-outlined text-[16px] text-slate-400 mt-0.5">call</span>
-            <span>Гаряча лінія: <a href="tel:+380443327072" class="hover:text-amber-400 transition-colors">(044) 332-70-72</a> · <a href="tel:+380993605611" class="hover:text-amber-400 transition-colors">(099) 360-56-11</a> · <a href="tel:+380960115048" class="hover:text-amber-400 transition-colors">(096) 011-50-48</a></span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400 mt-1 sm:mt-0.5">call</span>
+            <span>Гаряча лінія: <a href="tel:+380443327072" class="inline-block py-1 sm:py-0 hover:text-amber-400 transition-colors">(044) 332-70-72</a> · <a href="tel:+380993605611" class="inline-block py-1 sm:py-0 hover:text-amber-400 transition-colors">(099) 360-56-11</a> · <a href="tel:+380960115048" class="inline-block py-1 sm:py-0 hover:text-amber-400 transition-colors">(096) 011-50-48</a></span>
           </div>
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-slate-400">mail</span>
-            <a href="mailto:info24mig@gmail.com" class="hover:text-amber-400 transition-colors">E-mail: info24mig@gmail.com</a>
+            <a href="mailto:info24mig@gmail.com" class="py-1 inline-block hover:text-amber-400 transition-colors">E-mail: info24mig@gmail.com</a>
           </div>
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-slate-400">local_shipping</span>
             <span>Надіслати матеріали: Нова Пошта, Київ, склад №224</span>
           </div>
         </div>
-        <div class="mt-5 flex items-center gap-3">
-          <a href="https://www.instagram.com/fotoateliemig/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-white transition-colors">Instagram</a>
-          <a href="https://www.facebook.com/migstudio.com.ua/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-white transition-colors">Facebook</a>
+        <div class="mt-4 flex items-center gap-3">
+          <a href="https://www.instagram.com/fotoateliemig/" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center transition-colors">Instagram</a>
+          <a href="https://www.facebook.com/migstudio.com.ua/" target="_blank" rel="noopener noreferrer" class="min-h-[40px] px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center transition-colors">Facebook</a>
         </div>
       </div>
 
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Фотосувеніри</h4>
-        <ul class="space-y-2 text-xs text-slate-400"><li><a class="hover:text-white transition-colors" href="chashky-z-foto.html">Чашки з фото</a></li><li><a class="hover:text-white transition-colors" href="futbolky-z-pryntom.html">Футболки з принтом</a></li><li><a class="hover:text-white transition-colors" href="podushky-z-foto.html">Фотоподушки</a></li><li><a class="hover:text-white transition-colors" href="druk-na-polotni.html">Друк на полотні</a></li><li><a class="hover:text-white transition-colors" href="fotopazly.html">Фотопазли</a></li><li><a class="hover:text-white transition-colors" href="fotomahnity.html">Фотомагніти</a></li></ul>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Фотосувеніри</h4>
+        <ul class="space-y-1 sm:space-y-1.5 text-xs text-slate-400"><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="chashky-z-foto.html">Чашки з фото</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="futbolky-z-pryntom.html">Футболки з принтом</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="podushky-z-foto.html">Фотоподушки</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="druk-na-polotni.html">Друк на полотні</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="fotopazly.html">Фотопазли</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="fotomahnity.html">Фотомагніти</a></li></ul>
       </div>
 
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Фотопослуги</h4>
-        <ul class="space-y-2 text-xs text-slate-400"><li><a class="hover:text-white transition-colors" href="foto-na-dokumenty.html">Фото на документи</a></li><li><a class="hover:text-white transition-colors" href="druk-fotografiy.html">Друк фотографій</a></li><li><a class="hover:text-white transition-colors" href="fotoknyhy.html">Фотокниги на замовлення</a></li><li><a class="hover:text-white transition-colors" href="foto-na-pamyatnyk.html">Фото на пам’ятник</a></li><li><a class="hover:text-white transition-colors" href="fotokalendari.html">Фотокалендарі</a></li></ul>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Фотопослуги</h4>
+        <ul class="space-y-1 sm:space-y-1.5 text-xs text-slate-400"><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="foto-na-dokumenty.html">Фото на документи</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="druk-fotografiy.html">Друк фотографій</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="fotoknyhy.html">Фотокниги на замовлення</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="foto-na-pamyatnyk.html">Фото на пам’ятник</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="fotokalendari.html">Фотокалендарі</a></li></ul>
       </div>
 
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Друк і архіви</h4>
-        <ul class="space-y-2 text-xs text-slate-400"><li><a class="hover:text-white transition-colors" href="otsyfrovka-video.html">Оцифровка касет VHS</a></li><li><a class="hover:text-white transition-colors" href="skanuvannya-plivky.html">Сканування фотоплівки</a></li><li><a class="hover:text-white transition-colors" href="dyzaynerski-poslugy.html">Дизайнерські послуги та ретуш</a></li><li><a class="hover:text-white transition-colors" href="laminuvannya.html">Ламінація та брошурування</a></li><li><a class="hover:text-white transition-colors" href="korporatyvni-podarunky.html">Корпоративний ОПТ</a></li></ul>
+      <div class="col-span-2 lg:col-span-1">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Друк і архіви</h4>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4 space-y-1 sm:space-y-0 lg:space-y-1.5 text-xs text-slate-400"><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="otsyfrovka-video.html">Оцифровка касет VHS</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="skanuvannya-plivky.html">Сканування фотоплівки</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="dyzaynerski-poslugy.html">Дизайнерські послуги та ретуш</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="laminuvannya.html">Ламінація та брошурування</a></li><li><a class="inline-block py-1 sm:py-0.5 hover:text-white transition-colors leading-snug" href="korporatyvni-podarunky.html">Корпоративний ОПТ</a></li></ul>
       </div>
     </div>
 
-    <div class="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+    <div class="mt-6 sm:mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center md:text-left">
       <div>© 2008–2026 «Фотоательє МІГ». Всі права захищені. Мережа фотоцентрів м. Київ.</div>
-      <div class="flex flex-wrap items-center gap-5">
-        <a class="hover:text-slate-300 transition-colors" href="index.html#locations">Контакти (6 філій)</a>
-        <a class="hover:text-slate-300 transition-colors" href="sitemap.xml">Карта сайту (XML)</a>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a class="py-1 inline-block hover:text-slate-300 transition-colors" href="index.html#locations">Контакти (6 філій)</a>
+        <a class="py-1 inline-block hover:text-slate-300 transition-colors" href="sitemap.xml">Карта сайту (XML)</a>
       </div>
     </div>
   </div>
 </footer>
 
   
-<div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-service">
-  <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
-    <button type="button" data-modal-close aria-label="Закрити вікно" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+<div id="mobile-quick-bar" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+  <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+    <a href="tel:+380443327072" class="h-11 rounded-xl bg-slate-900 active:bg-slate-800 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
+      <span class="material-symbols-outlined text-[18px] text-amber-400">call</span>
+      <span>Зателефонувати</span>
+    </a>
+    <button type="button" data-order-trigger data-order-service="Швидке замовлення фотопослуг" data-order-note="Оберіть найближчу студію у Києві — дамо відповідь телефоном, у Viber, Telegram або на пошту." class="h-11 rounded-xl bg-[#f59e0b] active:bg-[#d97706] text-slate-950 font-bold text-sm inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors">
+      <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+      <span>Замовити</span>
+    </button>
+  </div>
+</div>
+
+  
+<div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-service">
+  <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl border border-slate-100 relative">
+    <button type="button" data-modal-close aria-label="Закрити вікно" class="sticky sm:absolute top-0 sm:top-4 right-0 sm:right-4 float-right sm:float-none w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
       <span class="material-symbols-outlined text-xl">close</span>
     </button>
 
-    <span id="order-modal-badge" class="inline-block px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 mb-3">Швидке оформлення</span>
-    <h3 id="order-modal-service" class="text-xl font-extrabold text-slate-900 pr-8">Швидке замовлення</h3>
+    <span id="order-modal-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 mb-2.5">Швидке оформлення</span>
+    <h3 id="order-modal-service" class="text-lg sm:text-xl font-extrabold text-slate-900 pr-12">Швидке замовлення</h3>
     <p id="order-modal-note" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed"></p>
 
-    <div class="mt-5 space-y-4">
+    <div class="mt-4 sm:mt-5 space-y-3.5 sm:space-y-4">
       <div>
         <label for="order-branch-select" class="block text-xs font-bold text-slate-700 mb-1.5">Оберіть студію в Києві</label>
-        <select id="order-branch-select" class="bg-none w-full rounded-xl border-slate-300 text-sm pr-8 focus:border-amber-500 focus:ring-amber-500">
+        <select id="order-branch-select" class="bg-none w-full min-h-[46px] sm:min-h-[42px] rounded-xl border-slate-300 text-base sm:text-sm pr-9 focus:border-amber-500 focus:ring-amber-500">
           <option value="metrograd">Метроград (Бессарабка) — Правий берег</option><option value="livoberezhna">м. Лівобережна — Лівий берег</option><option value="shulyavska">м. Шулявська — Правий берег</option><option value="zoloti-vorota">м. Золоті Ворота — Правий берег</option><option value="lukyanivska">м. Лук&#x27;янівська — Правий берег</option><option value="troeshchyna">ж/м Троєщина — Лівий берег</option>
         </select>
       </div>
 
-      <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-xs space-y-1.5">
+      <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 sm:p-4 text-xs space-y-1.5">
         <div class="font-semibold text-slate-900" id="order-branch-address"></div>
         <div class="text-slate-600" id="order-branch-hours"></div>
-        <div class="pt-1">
-          <a id="order-map-link" href="#" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:text-amber-700 font-bold inline-flex items-center gap-1">
+        <div class="pt-0.5">
+          <a id="order-map-link" href="#" target="_blank" rel="noopener noreferrer" class="py-1.5 text-amber-600 hover:text-amber-700 font-bold inline-flex items-center gap-1">
             Показати на Google Maps →
           </a>
         </div>
@@ -1053,23 +1076,23 @@
 
       <div>
         <label for="order-comment-input" class="block text-xs font-bold text-slate-700 mb-1.5">Коментар або побажання (необов’язково)</label>
-        <input id="order-comment-input" type="text" placeholder="Наприклад: формат, тираж або доставка Новою Поштою" class="w-full rounded-xl border-slate-300 text-sm focus:border-amber-500 focus:ring-amber-500">
+        <input id="order-comment-input" type="text" placeholder="Наприклад: формат, тираж або доставка Новою Поштою" class="w-full h-12 sm:h-11 rounded-xl border-slate-300 text-base sm:text-sm focus:border-amber-500 focus:ring-amber-500">
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        <a id="order-call-link" href="tel:+380639995708" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+        <a id="order-call-link" href="tel:+380639995708" class="min-h-[48px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-white font-bold text-sm shadow-sm transition-colors">
           <span class="material-symbols-outlined text-lg">call</span>
           <span data-phone-text>+38 (063) 999-57-08</span>
         </a>
-        <a id="order-mail-link" href="mailto:info24mig@gmail.com" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors">
+        <a id="order-mail-link" href="mailto:info24mig@gmail.com" class="min-h-[48px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
           <span class="material-symbols-outlined text-lg">mail</span>
           <span>Написати на пошту</span>
         </a>
       </div>
 
-      <button id="order-copy-btn" type="button" class="w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+      <button id="order-copy-btn" type="button" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
         <span class="material-symbols-outlined text-base">content_copy</span>
-        <span>Скопіювати текст замовлення для Viber / Telegram</span>
+        <span>Скопіювати замовлення для Viber / Telegram</span>
       </button>
       <p id="order-copy-status" class="hidden text-center text-xs font-medium text-emerald-700"></p>
     </div>
@@ -1081,6 +1104,6 @@
     window.MIG_CALLBACK_ENDPOINT = "";
     window.MIG_BRAND_EMAIL = "info24mig@gmail.com";
   </script>
-  <script src="assets/site.js?v=ae62ad80"></script>
+  <script src="assets/site.js?v=0f699154"></script>
 </body>
 </html>
