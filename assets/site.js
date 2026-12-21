@@ -138,8 +138,20 @@
     commentInput.addEventListener('input', updateModalBranchDetails);
   }
 
+  async function copyTextToClipboard(text, statusEl, successMessage, failMessage) {
+    if (!statusEl) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      statusEl.textContent = successMessage;
+      statusEl.classList.remove('hidden');
+    } catch {
+      statusEl.textContent = failMessage;
+      statusEl.classList.remove('hidden');
+    }
+  }
+
   if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
+    copyBtn.addEventListener('click', () => {
       const selectedId = branchSelect ? branchSelect.value : '';
       const branch = branchData.find((b) => b.id === selectedId) || branchData[0];
       const comment = commentInput ? commentInput.value.trim() : '';
@@ -152,18 +164,12 @@
         .filter(Boolean)
         .join('\n');
 
-      try {
-        await navigator.clipboard.writeText(text);
-        if (copyStatus) {
-          copyStatus.textContent = 'Текст замовлення скопійовано — вставте у Viber або Telegram!';
-          copyStatus.classList.remove('hidden');
-        }
-      } catch {
-        if (copyStatus) {
-          copyStatus.textContent = 'Скопіюйте деталі вручну або зателефонуйте у студію.';
-          copyStatus.classList.remove('hidden');
-        }
-      }
+      copyTextToClipboard(
+        text,
+        copyStatus,
+        'Текст замовлення скопійовано — вставте у Viber або Telegram!',
+        'Скопіюйте деталі вручну або зателефонуйте у студію.'
+      );
     });
   }
 
@@ -416,5 +422,163 @@
       }
     });
     update();
+  });
+
+  // Callback request form (above footer on all pages)
+  function normalizeCallbackPhone(raw) {
+    const digits = raw.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) return null;
+    if (digits.length === 10 && digits.startsWith('0')) {
+      return `+38${digits}`;
+    }
+    if (digits.length === 12 && digits.startsWith('380')) {
+      return `+${digits}`;
+    }
+    return `+${digits}`;
+  }
+
+  document.querySelectorAll('[data-callback-form]').forEach((form) => {
+    const phoneInput = form.querySelector('#callback-phone');
+    const nameInput = form.querySelector('#callback-name');
+    const branchInput = form.querySelector('#callback-branch');
+    const commentInputField = form.querySelector('#callback-comment');
+    const errorEl = form.querySelector('[data-callback-error]');
+    const submitBtn = form.querySelector('[data-callback-submit]');
+    const resultEl = form.querySelector('[data-callback-result]');
+    const resultTitleEl = form.querySelector('[data-callback-result-title]');
+    const resultTextEl = form.querySelector('[data-callback-result-text]');
+    const actionsEl = form.querySelector('[data-callback-actions]');
+    const mailtoEl = form.querySelector('[data-callback-mailto]');
+    const copyCallbackBtn = form.querySelector('[data-callback-copy]');
+    const copyCallbackStatus = form.querySelector('[data-callback-copy-status]');
+
+    if (!phoneInput || !resultEl) return;
+
+    let lastRequestText = '';
+
+    const setPhoneError = (msg) => {
+      if (!errorEl) return;
+      const hasError = Boolean(msg);
+      errorEl.textContent = msg || '';
+      errorEl.classList.toggle('hidden', !hasError);
+      phoneInput.classList.toggle('border-rose-400', hasError);
+      phoneInput.classList.toggle('focus:border-rose-500', hasError);
+      phoneInput.classList.toggle('focus:ring-rose-200', hasError);
+    };
+
+    const setResultStyle = (variant) => {
+      resultEl.classList.remove(
+        'hidden',
+        'border-emerald-200',
+        'bg-emerald-50/90',
+        'border-amber-300',
+        'bg-amber-50/80'
+      );
+      if (variant === 'success') {
+        resultEl.classList.add('border-emerald-200', 'bg-emerald-50/90');
+      } else {
+        resultEl.classList.add('border-amber-300', 'bg-amber-50/80');
+      }
+    };
+
+    phoneInput.addEventListener('input', () => setPhoneError(''));
+
+    if (copyCallbackBtn) {
+      copyCallbackBtn.addEventListener('click', () => {
+        copyTextToClipboard(
+          lastRequestText,
+          copyCallbackStatus,
+          'Заявку скопійовано — надішліть у Viber або Telegram менеджера.',
+          'Не вдалося скопіювати автоматично — виділіть дані або зателефонуйте нам.'
+        );
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (copyCallbackStatus) copyCallbackStatus.classList.add('hidden');
+
+      const normalizedPhone = normalizeCallbackPhone(phoneInput.value.trim());
+      if (!normalizedPhone) {
+        setPhoneError('Введіть коректний номер телефону (наприклад, +38 067 123 45 67).');
+        phoneInput.focus();
+        return;
+      }
+      setPhoneError('');
+
+      const customerName = nameInput ? nameInput.value.trim() : '';
+      const branchChoice = branchInput ? branchInput.value : '';
+      const comment = commentInputField ? commentInputField.value.trim() : '';
+      const pageTitle = document.title;
+
+      const lines = [
+        'Запит на зворотний дзвінок — Фотоательє МІГ',
+        `Телефон: ${normalizedPhone}`,
+        customerName ? `Ім’я: ${customerName}` : '',
+        branchChoice ? `Студія / доставка: ${branchChoice}` : '',
+        comment ? `Деталі: ${comment}` : '',
+        `Сторінка: ${pageTitle}`,
+      ].filter(Boolean);
+      lastRequestText = lines.join('\n');
+
+      const brandEmail = window.MIG_BRAND_EMAIL || 'info24mig@gmail.com';
+      if (mailtoEl) {
+        const subject = encodeURIComponent(`Передзвонити: ${normalizedPhone}`);
+        const body = encodeURIComponent(lastRequestText);
+        mailtoEl.href = `mailto:${brandEmail}?subject=${subject}&body=${body}`;
+      }
+
+      const endpoint = (window.MIG_CALLBACK_ENDPOINT || '').trim();
+      if (endpoint) {
+        const origLabel = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Надсилаємо...';
+        }
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              phone: normalizedPhone,
+              name: customerName,
+              branch: branchChoice,
+              comment,
+              page: pageTitle,
+              url: window.location.href,
+            }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setResultStyle('success');
+          if (resultTitleEl) resultTitleEl.textContent = 'Заявку надіслано!';
+          if (resultTextEl) {
+            resultTextEl.textContent = `Очікуйте дзвінка на номер ${normalizedPhone}. Менеджер зв’яжеться з вами найближчим часом.`;
+          }
+          if (actionsEl) actionsEl.classList.add('hidden');
+          form.reset();
+        } catch {
+          setResultStyle('fallback');
+          if (resultTitleEl) resultTitleEl.textContent = `Заявку для ${normalizedPhone} підготовлено`;
+          if (resultTextEl) {
+            resultTextEl.textContent = 'Автоматичне надсилання тимчасово недоступне. Надішліть заявку на E-mail в 1 клік або скопіюйте її для месенджера:';
+          }
+          if (actionsEl) actionsEl.classList.remove('hidden');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origLabel;
+          }
+        }
+        return;
+      }
+
+      setResultStyle('fallback');
+      if (resultTitleEl) resultTitleEl.textContent = `Заявку сформовано для ${normalizedPhone}`;
+      if (resultTextEl) {
+        resultTextEl.textContent =
+          'Статичний сайт поки працює без серверної CRM-форми: щоб ми гарантовано отримали ваш номер, натисніть «Надіслати на E-mail» або скопіюйте заявку для Viber / Telegram.';
+      }
+      if (actionsEl) actionsEl.classList.remove('hidden');
+    });
   });
 })();
