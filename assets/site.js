@@ -51,6 +51,8 @@
   const branchHoursEl = document.getElementById('order-branch-hours');
   const branchCallLink = document.getElementById('order-call-link');
   const branchMailLink = document.getElementById('order-mail-link');
+  const branchViberLink = document.getElementById('order-viber-link');
+  const branchTgLink = document.getElementById('order-tg-link');
   const branchMapLink = document.getElementById('order-map-link');
   const commentInput = document.getElementById('order-comment-input');
   const copyBtn = document.getElementById('order-copy-btn');
@@ -66,11 +68,19 @@
     if (!branch) return;
 
     const primaryPhone = branch.phones[0];
+    const messengerPhone =
+      branch.phones.find((p) => /viber/i.test(p.note)) || primaryPhone;
     if (branchAddressEl) branchAddressEl.textContent = branch.address;
     if (branchHoursEl) branchHoursEl.textContent = branch.hours;
     if (branchCallLink && primaryPhone) {
       branchCallLink.href = `tel:${primaryPhone.tel}`;
       branchCallLink.querySelector('[data-phone-text]').textContent = primaryPhone.display;
+    }
+    if (branchViberLink && messengerPhone) {
+      branchViberLink.href = `viber://chat?number=${messengerPhone.tel.replace('+', '%2B')}`;
+    }
+    if (branchTgLink && messengerPhone) {
+      branchTgLink.href = `https://t.me/${messengerPhone.tel}`;
     }
     if (branchMapLink) {
       branchMapLink.href = branch.map_url;
@@ -89,18 +99,12 @@
     }
   }
 
-  function openOrderModal({ service, note, comingSoon }) {
+  function openOrderModal({ service, note }) {
     if (!modal) return;
     currentServiceName = service || 'Замовлення послуги';
     if (modalTitle) modalTitle.textContent = currentServiceName;
     if (modalBadge) {
-      modalBadge.textContent = comingSoon
-        ? 'Окрема сторінка готується (Етап 3)'
-        : 'Швидке оформлення';
-      modalBadge.classList.toggle('bg-amber-100', comingSoon);
-      modalBadge.classList.toggle('text-amber-800', comingSoon);
-      modalBadge.classList.toggle('bg-emerald-100', !comingSoon);
-      modalBadge.classList.toggle('text-emerald-800', !comingSoon);
+      modalBadge.textContent = 'Швидке оформлення';
     }
     if (modalNote) {
       modalNote.textContent =
