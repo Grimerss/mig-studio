@@ -1,0 +1,22 @@
+# 301 redirects for Netlify / Cloudflare Pages preserving legacy URL equity
+/index.html / 301
+# Фотосувеніри
+/index/chashka_z_foto/0-985 /chashky-z-foto.html 301
+/index/foto_na_futbolkakh/0-1000 /futbolky-z-pryntom.html 301
+/index/foto_na_podushci/0-980 /podushky-z-foto.html 301
+/index/foto_na_polotni/0-990 /druk-na-polotni.html 301
+/index/fotopazli/0-1001 /fotopazly.html 301
+/index/fotomagniti/0-1005 /fotomahnity.html 301
+/index/fotokalendar/0-1008 /fotokalendari.html 301
+# Фотопослуги
+/index/foto_na_dokumenti/0-1016 /foto-na-dokumenty.html 301
+/index/druk_fotografij/0-1038 /druk-fotografiy.html 301
+/index/fotokniga_z_fotografij/0-1061 /fotoknyhy.html 301
+/index/fotokeramika/0-1057 /foto-na-pamyatnyk.html 301
+# Друк і послуги
+/index/dizajnerski_fotoposlugi/0-1047 /dyzaynerski-poslugy.html 301
+/index/ocifrovka_video/0-1071 /otsyfrovka-video.html 301
+/index/skanuvannja/0-1072 /skanuvannya-plivky.html 301
+/index/laminuvannja/0-1074 /laminuvannya.html 301
+/index/broshuruvannja/0-1075 /broshuruvannya.html 301
+/index/korporativni_podarunki/0-1014 /korporatyvni-podarunky.html 301
