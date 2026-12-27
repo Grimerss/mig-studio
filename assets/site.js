@@ -41,76 +41,214 @@
     });
   });
 
+  // Shared helpers
+  function normalizeCallbackPhone(raw) {
+    const digits = (raw || '').replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) return null;
+    if (digits.length === 10 && digits.startsWith('0')) {
+      return `+38${digits}`;
+    }
+    if (digits.length === 12 && digits.startsWith('380')) {
+      return `+${digits}`;
+    }
+    return `+${digits}`;
+  }
+
+  async function copyTextToClipboard(text, statusEl, successMessage, failMessage) {
+    if (!statusEl) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      statusEl.textContent = successMessage;
+      statusEl.classList.remove('hidden');
+    } catch {
+      statusEl.textContent = failMessage;
+      statusEl.classList.remove('hidden');
+    }
+  }
+
   // Quick Order Modal
   const modal = document.getElementById('order-modal');
+  const modalForm = document.getElementById('order-modal-form');
   const modalTitle = document.getElementById('order-modal-service');
   const modalBadge = document.getElementById('order-modal-badge');
   const modalNote = document.getElementById('order-modal-note');
   const branchSelect = document.getElementById('order-branch-select');
   const branchAddressEl = document.getElementById('order-branch-address');
   const branchHoursEl = document.getElementById('order-branch-hours');
+  const messengerPhoneEl = document.getElementById('order-messenger-phone');
   const branchCallLink = document.getElementById('order-call-link');
   const branchMailLink = document.getElementById('order-mail-link');
-  const branchViberLink = document.getElementById('order-viber-link');
-  const branchTgLink = document.getElementById('order-tg-link');
   const branchMapLink = document.getElementById('order-map-link');
+  const orderPhoneInput = document.getElementById('order-phone-input');
+  const orderPhoneError = document.getElementById('order-phone-error');
+  const orderNameInput = document.getElementById('order-name-input');
   const commentInput = document.getElementById('order-comment-input');
+  const filesInput = document.getElementById('order-files-input');
+  const filesLabel = document.getElementById('order-files-label');
+  const filesSummary = document.getElementById('order-files-summary');
+  const filesText = document.getElementById('order-files-text');
+  const filesClearBtn = document.getElementById('order-files-clear');
+  const filesError = document.getElementById('order-files-error');
+  const orderSubmitBtn = document.getElementById('order-submit-btn');
+  const orderResultEl = document.getElementById('order-submit-result');
+  const orderResultTitle = document.getElementById('order-result-title');
+  const orderResultText = document.getElementById('order-result-text');
   const copyBtn = document.getElementById('order-copy-btn');
   const copyStatus = document.getElementById('order-copy-status');
 
+  const MAX_ORDER_FILES = 10;
+  const MAX_ORDER_BYTES = 25 * 1024 * 1024;
   const branchData = window.MIG_BRANCHES || [];
   let currentServiceName = 'Консультація / Замовлення';
+  let currentOrderNote = '';
 
-  function updateModalBranchDetails() {
-    if (!branchSelect || !branchData.length) return;
-    const selectedId = branchSelect.value;
+  function getSelectedBranchMeta() {
+    const selectedId = branchSelect ? branchSelect.value : '';
+    const brandEmail = window.MIG_BRAND_EMAIL || 'info24mig@gmail.com';
+    if (selectedId === 'delivery') {
+      const firstBranch = branchData[0];
+      const primaryPhone = firstBranch && firstBranch.phones ? firstBranch.phones[0] : { tel: '+380639995708', display: '+38 (063) 999-57-08' };
+      return {
+        id: 'delivery',
+        name: 'Доставка по Україні (Meest 0 ₴ / Нова Пошта)',
+        address: 'Безкоштовна доставка Meest на відділення або Нова Пошта по всій Україні',
+        hours: 'Обробка онлайн-замовлень щодня 09:00–20:00',
+        email: brandEmail,
+        mapUrl: '',
+        primaryPhone,
+        messengerPhone: primaryPhone,
+      };
+    }
     const branch = branchData.find((b) => b.id === selectedId) || branchData[0];
-    if (!branch) return;
-
+    if (!branch) {
+      return {
+        id: 'default',
+        name: 'Фотоательє МІГ (Київ)',
+        address: 'Київ, 6 студій',
+        hours: 'Щодня',
+        email: brandEmail,
+        mapUrl: '',
+        primaryPhone: { tel: '+380639995708', display: '+38 (063) 999-57-08' },
+        messengerPhone: { tel: '+380639995708', display: '+38 (063) 999-57-08' },
+      };
+    }
     const primaryPhone = branch.phones[0];
     const messengerPhone =
       branch.phones.find((p) => /viber/i.test(p.note)) || primaryPhone;
-    if (branchAddressEl) branchAddressEl.textContent = branch.address;
-    if (branchHoursEl) branchHoursEl.textContent = branch.hours;
-    if (branchCallLink && primaryPhone) {
-      branchCallLink.href = `tel:${primaryPhone.tel}`;
-      branchCallLink.querySelector('[data-phone-text]').textContent = primaryPhone.display;
+    return {
+      id: branch.id,
+      name: branch.name,
+      address: branch.address,
+      hours: branch.hours,
+      email: branch.email || brandEmail,
+      mapUrl: branch.map_url || '',
+      primaryPhone,
+      messengerPhone,
+    };
+  }
+
+  function getAttachedFiles() {
+    return filesInput && filesInput.files ? Array.from(filesInput.files) : [];
+  }
+
+  function buildOrderSummaryText(overridePhone) {
+    const meta = getSelectedBranchMeta();
+    const phoneVal = overridePhone || (orderPhoneInput ? orderPhoneInput.value.trim() : '');
+    const nameVal = orderNameInput ? orderNameInput.value.trim() : '';
+    const comment = commentInput ? commentInput.value.trim() : '';
+    const files = getAttachedFiles();
+    const lines = [
+      'Замовлення у Фотоательє МІГ',
+      `Послуга: ${currentServiceName}`,
+      currentOrderNote ? `Параметри: ${currentOrderNote}` : '',
+      `Студія / доставка: ${meta.name}${meta.primaryPhone ? ` (${meta.primaryPhone.display})` : ''}`,
+      phoneVal ? `Контактний телефон: ${phoneVal}` : 'Контактний телефон: ',
+      nameVal ? `Ім’я: ${nameVal}` : '',
+      comment ? `Коментар: ${comment}` : '',
+      files.length ? `Обрані файли (${files.length}): ${files.map((f) => f.name).join(', ')}` : '',
+    ].filter(Boolean);
+    return lines.join('\n');
+  }
+
+  function updateModalBranchDetails() {
+    if (!branchSelect) return;
+    const meta = getSelectedBranchMeta();
+
+    if (branchAddressEl) branchAddressEl.textContent = meta.address;
+    if (branchHoursEl) branchHoursEl.textContent = meta.hours;
+    if (messengerPhoneEl && meta.messengerPhone) {
+      messengerPhoneEl.textContent = `доступні за номером ${meta.messengerPhone.display}`;
     }
-    if (branchViberLink && messengerPhone) {
-      branchViberLink.href = `viber://chat?number=${messengerPhone.tel.replace('+', '%2B')}`;
-    }
-    if (branchTgLink && messengerPhone) {
-      branchTgLink.href = `https://t.me/${messengerPhone.tel}`;
+    if (branchCallLink && meta.primaryPhone) {
+      branchCallLink.href = `tel:${meta.primaryPhone.tel}`;
+      const phoneSpan = branchCallLink.querySelector('[data-phone-text]');
+      if (phoneSpan) phoneSpan.textContent = meta.primaryPhone.display;
     }
     if (branchMapLink) {
-      branchMapLink.href = branch.map_url;
+      if (meta.mapUrl) {
+        branchMapLink.href = meta.mapUrl;
+        branchMapLink.classList.remove('hidden');
+      } else {
+        branchMapLink.classList.add('hidden');
+      }
     }
     if (branchMailLink) {
-      const comment = commentInput ? commentInput.value.trim() : '';
-      const subject = encodeURIComponent(`Замовлення: ${currentServiceName} (${branch.name})`);
-      const bodyLines = [
-        `Доброго дня! Хочу замовити: ${currentServiceName}.`,
-        `Обрана студія / доставка: ${branch.name}`,
-      ];
-      if (comment) bodyLines.push(`Деталі замовлення: ${comment}`);
-      bodyLines.push('Контактний телефон: ');
-      const body = encodeURIComponent(bodyLines.join('\n'));
-      branchMailLink.href = `mailto:${branch.email}?subject=${subject}&body=${body}`;
+      const subject = encodeURIComponent(`Замовлення: ${currentServiceName} (${meta.name})`);
+      const body = encodeURIComponent(buildOrderSummaryText());
+      branchMailLink.href = `mailto:${meta.email}?subject=${subject}&body=${body}`;
+    }
+  }
+
+  function setOrderPhoneError(msg) {
+    if (!orderPhoneError || !orderPhoneInput) return;
+    const hasError = Boolean(msg);
+    orderPhoneError.textContent = msg || '';
+    orderPhoneError.classList.toggle('hidden', !hasError);
+    orderPhoneInput.classList.toggle('border-rose-400', hasError);
+  }
+
+  function resetOrderFiles() {
+    if (filesInput) filesInput.value = '';
+    if (filesLabel) filesLabel.textContent = 'Обрати фото / файли (до 10 шт., 25 МБ)';
+    if (filesSummary) filesSummary.classList.add('hidden');
+    if (filesText) filesText.textContent = '';
+    if (filesError) {
+      filesError.textContent = '';
+      filesError.classList.add('hidden');
+    }
+  }
+
+  function setOrderResultStyle(variant) {
+    if (!orderResultEl) return;
+    orderResultEl.classList.remove(
+      'hidden',
+      'border-emerald-200',
+      'bg-emerald-50/90',
+      'border-amber-300',
+      'bg-amber-50/80'
+    );
+    if (variant === 'success') {
+      orderResultEl.classList.add('border-emerald-200', 'bg-emerald-50/90');
+    } else {
+      orderResultEl.classList.add('border-amber-300', 'bg-amber-50/80');
     }
   }
 
   function openOrderModal({ service, note }) {
     if (!modal) return;
     currentServiceName = service || 'Замовлення послуги';
+    currentOrderNote = (note || '').trim();
     if (modalTitle) modalTitle.textContent = currentServiceName;
     if (modalBadge) {
       modalBadge.textContent = 'Швидке оформлення';
     }
     if (modalNote) {
       modalNote.textContent =
-        note ||
-        'Оберіть найближчу студію у Києві — можете одразу зателефонувати, написати на пошту студії або скопіювати шаблон замовлення для Viber / Telegram.';
+        currentOrderNote ||
+        'Оберіть зручну студію у Києві або доставку по Україні — залиште телефон, за потреби прикріпіть фото та надішліть замовлення.';
     }
+    setOrderPhoneError('');
+    if (orderResultEl) orderResultEl.classList.add('hidden');
     if (copyStatus) copyStatus.classList.add('hidden');
     updateModalBranchDetails();
     modal.classList.remove('hidden');
@@ -130,8 +268,7 @@
       e.preventDefault();
       const service = el.getAttribute('data-order-service') || 'Фотопослуга';
       const note = el.getAttribute('data-order-note') || '';
-      const comingSoon = el.getAttribute('data-coming-soon') === 'true';
-      openOrderModal({ service, note, comingSoon });
+      openOrderModal({ service, note });
     });
   });
 
@@ -153,38 +290,169 @@
   if (branchSelect) {
     branchSelect.addEventListener('change', updateModalBranchDetails);
   }
-  if (commentInput) {
-    commentInput.addEventListener('input', updateModalBranchDetails);
+  [orderPhoneInput, orderNameInput, commentInput].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (el === orderPhoneInput) setOrderPhoneError('');
+      updateModalBranchDetails();
+    });
+  });
+
+  if (filesInput) {
+    filesInput.addEventListener('change', () => {
+      const files = getAttachedFiles();
+      if (filesError) {
+        filesError.textContent = '';
+        filesError.classList.add('hidden');
+      }
+      if (!files.length) {
+        resetOrderFiles();
+        updateModalBranchDetails();
+        return;
+      }
+      const totalBytes = files.reduce((sum, f) => sum + (f.size || 0), 0);
+      if (files.length > MAX_ORDER_FILES || totalBytes > MAX_ORDER_BYTES) {
+        resetOrderFiles();
+        if (filesError) {
+          filesError.textContent = `Перевищено ліміт: оберіть до ${MAX_ORDER_FILES} файлів загальним розміром до 25 МБ.`;
+          filesError.classList.remove('hidden');
+        }
+        updateModalBranchDetails();
+        return;
+      }
+      const mb = (totalBytes / (1024 * 1024)).toFixed(1);
+      if (filesLabel) filesLabel.textContent = `Обрано файлів: ${files.length} (${mb} МБ)`;
+      if (filesText) filesText.textContent = files.map((f) => f.name).join(', ');
+      if (filesSummary) filesSummary.classList.remove('hidden');
+      updateModalBranchDetails();
+    });
   }
 
-  async function copyTextToClipboard(text, statusEl, successMessage, failMessage) {
-    if (!statusEl) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      statusEl.textContent = successMessage;
-      statusEl.classList.remove('hidden');
-    } catch {
-      statusEl.textContent = failMessage;
-      statusEl.classList.remove('hidden');
-    }
+  if (filesClearBtn) {
+    filesClearBtn.addEventListener('click', () => {
+      resetOrderFiles();
+      updateModalBranchDetails();
+    });
+  }
+
+  if (modalForm) {
+    modalForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (copyStatus) copyStatus.classList.add('hidden');
+
+      const honeypot = modalForm.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value.trim()) return;
+
+      const normalizedPhone = normalizeCallbackPhone(orderPhoneInput ? orderPhoneInput.value.trim() : '');
+      if (!normalizedPhone) {
+        setOrderPhoneError('Введіть коректний номер телефону (наприклад, +38 067 123 45 67).');
+        if (orderPhoneInput) orderPhoneInput.focus();
+        return;
+      }
+      setOrderPhoneError('');
+      updateModalBranchDetails();
+
+      const meta = getSelectedBranchMeta();
+      const customerName = orderNameInput ? orderNameInput.value.trim() : '';
+      const comment = commentInput ? commentInput.value.trim() : '';
+      const files = getAttachedFiles();
+      const endpoint = (window.MIG_CALLBACK_ENDPOINT || '').trim();
+
+      if (endpoint) {
+        const origHtml = orderSubmitBtn ? orderSubmitBtn.innerHTML : '';
+        if (orderSubmitBtn) {
+          orderSubmitBtn.disabled = true;
+          orderSubmitBtn.textContent = 'Надсилаємо замовлення...';
+        }
+        try {
+          let res;
+          if (files.length) {
+            const fd = new FormData();
+            fd.append('type', 'order');
+            fd.append('service', currentServiceName);
+            fd.append('note', currentOrderNote);
+            fd.append('branchId', meta.id);
+            fd.append('branch', meta.name);
+            fd.append('phone', normalizedPhone);
+            fd.append('name', customerName);
+            fd.append('comment', comment);
+            fd.append('page', document.title);
+            fd.append('url', window.location.href);
+            files.forEach((file) => fd.append('files', file, file.name));
+            res = await fetch(endpoint, { method: 'POST', body: fd });
+          } else {
+            res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                type: 'order',
+                service: currentServiceName,
+                note: currentOrderNote,
+                branchId: meta.id,
+                branch: meta.name,
+                phone: normalizedPhone,
+                name: customerName,
+                comment,
+                page: document.title,
+                url: window.location.href,
+              }),
+            });
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          let data = {};
+          try {
+            data = await res.json();
+          } catch {
+            data = {};
+          }
+          setOrderResultStyle('success');
+          if (orderResultTitle) {
+            orderResultTitle.textContent = data.orderId
+              ? `Замовлення ${data.orderId} прийнято!`
+              : 'Замовлення успішно надіслано!';
+          }
+          if (orderResultText) {
+            orderResultText.textContent = `Менеджер студії «${meta.name}» зв’яжеться з вами за номером ${normalizedPhone} найближчим часом.`;
+          }
+          modalForm.reset();
+          resetOrderFiles();
+          updateModalBranchDetails();
+        } catch {
+          setOrderResultStyle('fallback');
+          if (orderResultTitle) {
+            orderResultTitle.textContent = `Замовлення для ${normalizedPhone} підготовлено`;
+          }
+          if (orderResultText) {
+            orderResultText.textContent =
+              'Автоматичне надсилання тимчасово недоступне. Натисніть «Написати на пошту» нижче або скопіюйте текст для Viber / Telegram.';
+          }
+        } finally {
+          if (orderSubmitBtn) {
+            orderSubmitBtn.disabled = false;
+            orderSubmitBtn.innerHTML = origHtml;
+          }
+        }
+        return;
+      }
+
+      setOrderResultStyle('fallback');
+      if (orderResultTitle) {
+        orderResultTitle.textContent = `Замовлення сформовано для ${normalizedPhone}`;
+      }
+      if (orderResultText) {
+        const fileNote = files.length
+          ? ` Ви обрали ${files.length} файл(ів) — прикріпіть їх у листі або чаті месенджера.`
+          : '';
+        orderResultText.textContent =
+          `Сервер автоматичного прийому заявок ще підключається. Щоб ми точно отримали замовлення, натисніть «Написати на пошту» або скопіюйте текст для Viber / Telegram (${meta.messengerPhone.display}).${fileNote}`;
+      }
+    });
   }
 
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      const selectedId = branchSelect ? branchSelect.value : '';
-      const branch = branchData.find((b) => b.id === selectedId) || branchData[0];
-      const comment = commentInput ? commentInput.value.trim() : '';
-      const text = [
-        `Замовлення у Фотоательє МІГ`,
-        `Послуга: ${currentServiceName}`,
-        branch ? `Студія: ${branch.name} (${branch.phones[0]?.display || ''})` : '',
-        comment ? `Деталі: ${comment}` : '',
-      ]
-        .filter(Boolean)
-        .join('\n');
-
       copyTextToClipboard(
-        text,
+        buildOrderSummaryText(),
         copyStatus,
         'Текст замовлення скопійовано — вставте у Viber або Telegram!',
         'Скопіюйте деталі вручну або зателефонуйте у студію.'
@@ -289,7 +557,8 @@
 
       let qty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
       if (Number.isNaN(qty) || qty < 1) qty = 1;
-      const maxQty = Number(config.maxQty || 5000);
+      const inputMax = qtyEl ? Number(qtyEl.getAttribute('max') || 0) : 0;
+      const maxQty = Number(config.maxQty || inputMax || 5000);
       if (qty > maxQty) qty = maxQty;
 
       const minBillQty = Number(item.minBillQty || 0);
@@ -425,37 +694,46 @@
 
       if (orderBtn) {
         const servicePrefix = config.orderTitle || 'Замовлення';
+        const cleanUnit = qtyUnit.replace(/\.+$/, '');
+        const qtyPhrase =
+          cleanUnit === 'хв'
+            ? `тривалість ${billQty} хв`
+            : `кількість ${billQty} ${cleanUnit}`;
         orderBtn.setAttribute('data-order-service', `${servicePrefix}: ${item.label} (${total} ₴)`);
         orderBtn.setAttribute(
           'data-order-note',
-          `Обрано: ${notes.join(', ')}, кількість ${billQty} ${qtyUnit}. Орієнтовна сума: ${total} ₴.`
+          `Обрано: ${notes.join(', ')}, ${qtyPhrase}. Орієнтовна сума: ${total} ₴.`
         );
       }
     };
 
+    const clampQtyInput = () => {
+      if (!qtyEl) return;
+      const inputMax = Number(qtyEl.getAttribute('max') || 0);
+      const maxQty = Number(config.maxQty || inputMax || 5000);
+      let val = parseInt(qtyEl.value, 10);
+      if (Number.isNaN(val) || val < 1) val = 1;
+      if (val > maxQty) val = maxQty;
+      if (String(val) !== qtyEl.value) {
+        qtyEl.value = String(val);
+      }
+      update();
+    };
+
     [variantEl, qtyEl, addonSelectEl, addonCheckEl, side2El, ownShirtEl, springEl, urgentEl, materialEl, coverPctEl].forEach((el) => {
       if (!el) return;
-      el.addEventListener('change', update);
-      if (el.tagName === 'INPUT' && el.type === 'number') {
+      if (el === qtyEl) {
         el.addEventListener('input', update);
+        el.addEventListener('change', clampQtyInput);
+        el.addEventListener('blur', clampQtyInput);
+      } else {
+        el.addEventListener('change', update);
       }
     });
     update();
   });
 
   // Callback request form (above footer on all pages)
-  function normalizeCallbackPhone(raw) {
-    const digits = raw.replace(/\D/g, '');
-    if (digits.length < 10 || digits.length > 15) return null;
-    if (digits.length === 10 && digits.startsWith('0')) {
-      return `+38${digits}`;
-    }
-    if (digits.length === 12 && digits.startsWith('380')) {
-      return `+${digits}`;
-    }
-    return `+${digits}`;
-  }
-
   document.querySelectorAll('[data-callback-form]').forEach((form) => {
     const phoneInput = form.querySelector('#callback-phone');
     const nameInput = form.querySelector('#callback-name');
@@ -517,6 +795,9 @@
       e.preventDefault();
       if (copyCallbackStatus) copyCallbackStatus.classList.add('hidden');
 
+      const honeypot = form.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value.trim()) return;
+
       const normalizedPhone = normalizeCallbackPhone(phoneInput.value.trim());
       if (!normalizedPhone) {
         setPhoneError('Введіть коректний номер телефону (наприклад, +38 067 123 45 67).');
@@ -559,6 +840,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
+              type: 'callback',
               phone: normalizedPhone,
               name: customerName,
               branch: branchChoice,
@@ -568,8 +850,18 @@
             }),
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          let data = {};
+          try {
+            data = await res.json();
+          } catch {
+            data = {};
+          }
           setResultStyle('success');
-          if (resultTitleEl) resultTitleEl.textContent = 'Заявку надіслано!';
+          if (resultTitleEl) {
+            resultTitleEl.textContent = data.orderId
+              ? `Заявку ${data.orderId} надіслано!`
+              : 'Заявку надіслано!';
+          }
           if (resultTextEl) {
             resultTextEl.textContent = `Очікуйте дзвінка на номер ${normalizedPhone}. Менеджер зв’яжеться з вами найближчим часом.`;
           }
